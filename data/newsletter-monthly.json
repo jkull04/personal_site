@@ -1,4 +1,62 @@
 {
   "version": 1,
-  "issues": []
+  "issues": [
+    {
+      "month": "2026-10",
+      "status": "ready",
+      "fromCommit": "2b1761645cda131a039af7922d9e1455f2487514",
+      "toCommit": "d3d60457d76f9c337786c110486cb11a17b11b25",
+      "draft": {
+        "subject": "October 2026 · James Kull",
+        "intro": "A few things I’ve written, built, and photographed this month.",
+        "closing": "Thanks for following along.\nJames",
+        "items": [
+          {
+            "id": "album:Study Abroad '26",
+            "kind": "photo",
+            "title": "Study Abroad '26",
+            "summary": "16 new photographs in this collection.",
+            "href": "https://www.jameskull.com/photography/#album=cf0c4f04-545e-450e-baaa-8b20134b26f4&group=Study+Abroad+%2726",
+            "keys": [
+              "photo:c986511d-8ab7-4f04-b691-2ca1f599534f",
+              "photo:e6917f01-a996-4188-89eb-a97c0ecf5c75",
+              "photo:9b7b3b06-3660-4f54-9667-bd983b77808d",
+              "photo:7b6ecfc9-ce5f-4d6b-b919-be3faba40f6d",
+              "photo:44fff5f7-af49-4592-8865-5196cda82fca",
+              "photo:28ef911b-1167-47a9-8990-58e724eb426d",
+              "photo:80f8aefb-3d8b-4cf7-b93c-d345b29ac09e",
+              "photo:3264d7aa-dfda-48f6-8402-2ef2450caa65",
+              "photo:1445cc17-9dc2-44b5-ad42-3b487276074b",
+              "photo:fe8821d3-2dcd-449b-9541-0f8ccc8f21b7",
+              "photo:85e6d748-1294-4b5b-b4ce-3e577767766e",
+              "photo:3a65f717-f9ac-48f7-8ed8-ac40d659ee60",
+              "photo:169ac9f1-7991-4908-bb4c-f5c6daeaf3a4",
+              "photo:2b8ea866-eaad-465e-aa78-43068126d69f",
+              "photo:5d641fdc-0f5c-413e-b7e2-3ff51d303ca7",
+              "photo:8b6aae00-a289-4dd0-b689-bd2dd3417172"
+            ],
+            "image": "https://jameskull-studio-storage.fitzykull.workers.dev/photos/cf5b94b721253d72a11fe7498b66e2875d1cbe1b8ddf538890c90468abe7ba22.jpg",
+            "alt": "Peru Goats",
+            "selected": true,
+            "featured": true
+          },
+          {
+            "id": "writing:https://jameskull.substack.com/p/bandon-dunes-scoring-project",
+            "kind": "project",
+            "title": "Bandon Scoring Project",
+            "summary": "A scoring app that shows live leaderboards and scoring across matches and keeps records across days. Also, a fun stat sheet at the end of the trip.",
+            "href": "https://www.jameskull.com/projects/#work-d21b9e28-3d6e-4c2b-94f9-2e37eda666b6",
+            "keys": [
+              "writing:https://jameskull.substack.com/p/bandon-dunes-scoring-project"
+            ],
+            "image": "",
+            "alt": "",
+            "selected": true,
+            "featured": false
+          }
+        ],
+        "month": "2026-10"
+      }
+    }
+  ]
 }
