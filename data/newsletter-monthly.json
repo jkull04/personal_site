@@ -57,6 +57,13 @@
         ],
         "month": "2026-10"
       }
+    },
+    {
+      "month": "2026-11",
+      "status": "quiet",
+      "fromCommit": "d3d60457d76f9c337786c110486cb11a17b11b25",
+      "toCommit": "943a5aadbd24a9d4554cabdd77f71fb4d2eead36",
+      "draft": null
     }
   ]
 }
