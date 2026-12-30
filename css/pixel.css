@@ -415,20 +415,16 @@ body.home-page .arena-stage {
   align-self: center;
   min-width: 0;
 }
+/* WebKit kept the previous grid row height when the arena changed width. */
 body .arena-stage .arena-exhibit {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-}
-body .arena-stage .arena-scene {
-  grid-row: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
 }
 body .arena-stage .arena-pantry {
-  grid-row: 2;
   display: flex;
   gap: 12px;
   align-items: center;
-  justify-self: center;
   padding: 0;
   color: var(--muted);
 }
@@ -1707,22 +1703,39 @@ body.home-page #main .home-identity .home-intro .home-interests {
   color: var(--muted);
   font-size: 1.125rem;
 }
+@media (width > 80rem) {
+  body.home-page {
+    --spread: min(30rem + 40vw, 80rem);
+  }
+  body.home-page .selected-grid .folio {
+    aspect-ratio: 3.85;
+  }
+}
+@media (min-width: 106rem) {
+  body.home-page .arena-colosseum {
+    background-image: url(/assets/illustrations/runtime/hero-home-arena-1536.webp);
+  }
+}
 @media (min-width: 761px) {
   body.home-page #main .arena-exhibit {
-    grid-template-columns: 88px minmax(0, 1fr);
-    gap: 10px;
+    --pantry-width: 88px;
+    --pantry-gap: 10px;
+    flex-direction: row;
+    gap: var(--pantry-gap);
+    /* Use extra width to balance the food controls before growing the arena. */
+    padding-inline-end: clamp(0px, 100% - var(--column), var(--pantry-width) + var(--pantry-gap));
   }
   body.home-page .arena-stage .arena-pantry {
-    grid-column: 1;
-    grid-row: 1;
+    flex: 0 0 var(--pantry-width);
+    min-width: 0;
     display: grid;
     gap: 6px;
     align-self: end;
     margin-bottom: 1.4rem;
   }
   body.home-page .arena-stage .arena-scene {
-    grid-column: 2;
-    grid-row: 1;
+    flex: 1 1 0%;
+    min-width: 0;
   }
   body.home-page .arena-pantry .feed-label {
     font-size: 0.9rem;
