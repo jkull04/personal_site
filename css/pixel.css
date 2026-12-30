@@ -259,7 +259,6 @@ body .footer.site-shell {
   height: clamp(144px, 18vw, 202px);
   max-width: 92%;
   margin: auto;
-  overflow: hidden;
   position: relative;
 }
 .monument img {
@@ -297,6 +296,119 @@ body .footer.site-shell {
   .landmark {
     margin: 5px 0 1.25rem;
   }
+}
+/* A pin marks the name and location of each illustrated landmark. */
+.monument-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.place-toggle {
+  position: absolute;
+  inset: 0 -2.25rem 0 0;
+  appearance: none;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.place-toggle::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  bottom: 2px;
+  width: 20px;
+  height: 25px;
+  background: url(/assets/pixels/place.svg) center / contain no-repeat;
+  image-rendering: pixelated;
+}
+.place-toggle[aria-expanded="true"]::after {
+  translate: 0 -3px;
+}
+.place-details {
+  position: absolute;
+  z-index: 3;
+  bottom: 2.375rem;
+  left: calc(100% + 0.32rem);
+  width: max-content;
+  max-width: 14rem;
+  text-align: left;
+  color: var(--ink);
+  font: 1rem/1.2 var(--font-body);
+  padding: 3px 9px 6px;
+  border: 6px solid transparent;
+  border-image: url(/assets/pixels/paper.svg) 4 4 5 fill / 8px 8px 9px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.place-details strong {
+  display: block;
+  font: 400 1.625rem/1 var(--font-display);
+  margin-bottom: 0.125rem;
+}
+@media (min-width: 1111px) {
+  .monument .place-details {
+    pointer-events: auto;
+  }
+}
+/* With no room beside the stone, use the caption's space without shifting the page. */
+@media (max-width: 1110px) {
+  .landmark figure:has(.place-toggle[aria-expanded="true"]) figcaption {
+    opacity: 0;
+  }
+  .monument .place-details {
+    inset: calc(100% + 6px) auto auto 50%;
+    transform: translateX(-50%);
+    max-width: calc(100vw - 1.5rem);
+  }
+  .place-details:not([hidden]) {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    flex-wrap: wrap;
+    column-gap: 0.75rem;
+    padding: 2px 7px 4px;
+    font-size: 0.9375rem;
+  }
+  .place-details strong {
+    font-size: 1.5rem;
+    margin: 0;
+  }
+  .place-details span {
+    color: var(--muted);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 660px) {
+  .place-toggle {
+    right: -1.875rem;
+  }
+  .place-toggle::after {
+    width: 16px;
+    height: 20px;
+    right: 5px;
+  }
+}
+/* Keep the floor, food and the roaming dinosaurs independent of the stone. */
+.arena-scene .place-toggle {
+  inset: 0 2% 0 2%;
+}
+.arena-scene .place-toggle::after {
+  top: 0.55rem;
+  bottom: auto;
+}
+.arena-scene .place-toggle:focus-visible {
+  outline-offset: -3px;
+}
+.arena-scene .place-details {
+  inset: 0 2.8rem auto auto;
+}
+.is-dragging-arena-food .place-toggle {
+  pointer-events: none;
 }
 body.home-page .arena-stage {
   margin: 36px 0 0;
@@ -1288,6 +1400,8 @@ body .writing-row .read-link {
   margin-top: auto;
 }
 body .writing-row[data-theme="plain"] {
+  --paper: var(--surface);
+  --letter: var(--ink);
   min-height: 14rem;
 }
 body .writing-row .origin {
@@ -1355,6 +1469,9 @@ body .project-card .row-main {
 }
 body #main .collection-filter {
   grid-template-columns: minmax(0, 1fr) auto;
+}
+body[data-page="photos"] #main .collection-filter {
+  grid-template-columns: minmax(0, 1fr);
 }
 body #main .collection-filter #collection-count {
   grid-column: auto;

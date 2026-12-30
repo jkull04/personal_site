@@ -19,42 +19,41 @@
       </div>${art}</article>`;
   }
   Promise.all(
-    ["showcase", "works-substack", "books", "writings-local", "photography", "writings-illustrated"].map(
+    ["showcase", "works-substack", "books", "writings-local", "photography", "writings-illustrated", "writings"].map(
       read,
     ),
-  ).then(([settings, projects, books, local, photos, writings]) => {
+  ).then(([settings, projects, books, local, photos, editions, remote]) => {
     const latest = ShowcaseData.latest(
       books,
       WritingData.projects(local, projects).map((p) => ShowcaseData.project(p, settings)),
       photos,
     );
-    const cards = [],
-      essay = writings.find((w) => w.id === "containerization");
-    if (essay)
+    const cards = [];
+    const writings = WritingData.listing([...editions, ...local], remote);
+    const essay = IllustratedCatalog.latestEssay(writings);
+    if (essay) {
+      const scene = IllustratedCatalog.writingScene(essay.id);
       cards.push(
         feature(
           essay.title,
-          essay.abstract,
-          "/writings/posts/containerization/",
-          "Read essay",
-          "harbor",
-          '<canvas class="cover" data-scene="harbor" aria-hidden="true"></canvas>',
+          essay.abstract || "",
+          essay.href,
+          essay.source === "studio" ? "Read essay" : "Read on Substack",
+          scene || "plain",
+          scene ? '<canvas class="cover" data-scene="' + scene + '" aria-hidden="true"></canvas>' : "",
         ),
       );
+    }
     if (latest.project) {
-      const p = latest.project,
-        view = {
-          "d21b9e28-3d6e-4c2b-94f9-2e37eda666b6": "bandon",
-          "personal-website-project": "personal-website",
-        }[p.id];
+      const { slug, title, description } = IllustratedCatalog.projectCard(latest.project);
       cards.push(
         feature(
-          p.title,
-          p.summary || p.output || "",
-          view ? "/projects/" + view + "/" : "/projects/#work-" + p.id,
+          title,
+          description,
+          slug ? "/projects/" + slug + "/" : "/projects/#work-" + latest.project.id,
           "View project",
-          view || "plain",
-          view ? '<canvas class="folio" data-view="' + view + '" aria-hidden="true"></canvas>' : "",
+          slug || "plain",
+          slug ? '<canvas class="folio" data-view="' + slug + '" aria-hidden="true"></canvas>' : "",
         ),
       );
     }

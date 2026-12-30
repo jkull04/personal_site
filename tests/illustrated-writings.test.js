@@ -3,6 +3,7 @@ const { test } = require('node:test');
 const { readFileSync, existsSync } = require('node:fs');
 const { join } = require('node:path');
 const writing = require('../js/writing-data');
+const catalog = require('../js/illustrated-catalog');
 const editions = require('../data/writings-illustrated.json');
 
 test('illustrated editions have a unique, stable local page with all figures and references', () => {
@@ -52,6 +53,7 @@ test('the Substack archive is readable locally with a link to each original', ()
 
 test('each Claudius citation can be followed and returned to, including repeated references', () => {
   const page = editionPage('the-political-maneuvering-of-claudius');
+  assert.doesNotMatch(page, /class="preface"|feel free to check that out/);
   const links = [...page.matchAll(/id="(ref-(\d+)-\d+)" href="#note-(\d+)"/g)];
   assert.equal(links.length, 42);
   assert.equal(new Set(links.map(m => m[2])).size, 40);
@@ -60,4 +62,34 @@ test('each Claudius citation can be followed and returned to, including repeated
     assert.ok(page.includes('href="#' + id + '" role="doc-backlink"'));
   }
   assert.ok(page.includes('id="works-cited"'));
+});
+
+test('Lately follows the publication date of essays and prefers a local edition to its feed copy', () => {
+  const href = 'https://jameskull.substack.com/p/new-essay';
+  const upcoming = { id: 'new-essay', date: '2027-01-04', type: 'essay', substackUrl: href };
+  const drafts = [
+    { id: 'private', date: '2027-02-03', type: 'essay', published: false },
+    { id: 'note', date: '2027-02-02', type: 'blog' },
+    { id: 'work', date: '2027-02-01', type: 'project' },
+  ];
+  const older = { id: 'containerization', date: '2026-12-30', type: 'essay' };
+  const feed = [{ type: 'essay', href, date: '2027-01-04' }];
+  const rows = writing.listing([...drafts, upcoming, older], feed);
+  assert.equal(catalog.latestEssay(rows).href, '/writings/posts/new-essay/');
+  assert.equal(catalog.latestEssay(writing.listing([older], feed)).href, href);
+  assert.equal(catalog.latestEssay(writing.listing(drafts, [])), undefined);
+  assert.equal(catalog.writingScene(upcoming.id), undefined);
+  assert.equal(catalog.writingScene(older.id), 'harbor');
+});
+
+test('the project detail headings and descriptions match their shared cards', () => {
+  for (const id of ['personal-website-project', 'd21b9e28-3d6e-4c2b-94f9-2e37eda666b6']) {
+    const { slug, title, description } = catalog.projectCard({ id });
+    const page = readFileSync(join(__dirname, '..', 'projects', slug, 'index.html'), 'utf8');
+    assert.ok(page.includes('<h1>' + title + '</h1>'));
+    assert.ok(page.includes('<meta name="description" content="' + description + '">'));
+  }
+  const plain = catalog.projectCard({ title: 'New project', problem: 'A new problem' });
+  assert.equal(plain.title, 'New project');
+  assert.equal(plain.description, 'A new problem');
 });

@@ -117,33 +117,17 @@
   }
 
   function renderProjects(projects) {
-    const views = {
-      "d21b9e28-3d6e-4c2b-94f9-2e37eda666b6": {
-        slug: "bandon",
-        title: "Bandon Scoring",
-        description: "A live scoreboard for a week of golf with my dad and his friends on the Oregon coast.",
-        topic: "Golf",
-      },
-      "personal-website-project": {
-        slug: "personal-website",
-        title: "Personal Website",
-        description: "Why I built this site and gave three dinosaurs a place to roam.",
-        topic: "Web design",
-      },
-    };
     // Keep imported tags searchable without using publishing labels as filters.
     const entries = projects?.map((project) => {
-      const view = Object.hasOwn(views, project.id) ? views[project.id] : null;
+      const view = IllustratedCatalog.projectCard(project);
       const keywords = project.tags || [];
-      const tags = view ? [view.topic] : keywords
+      const tags = view.topic ? [view.topic] : keywords
         .filter((tag) => !/^projects?$/i.test(tag))
         .map((tag) => /^(ui|ux|ui\/ux)$/i.test(tag) ? "Web design" : tag);
       return { ...project, view, tags, keywords };
     });
     const card = (project) => {
-      const view = project.view?.slug;
-      const title = project.view?.title || project.title;
-      const description = project.view?.description || project.problem || project.summary || project.output;
+      const { slug: view, title, description } = project.view;
       const source = project.demoUrl || project.links?.find((link) => ShowcaseData.linkURL(link.href))?.href;
       const href = view ? "/projects/" + view + "/" : ShowcaseData.linkURL(source);
       return `<article class="project-card writing-row" data-theme="${view || "plain"}" id="work-${escapeHtml(project.id)}">
@@ -168,8 +152,8 @@
         p.tools,
         p.outcome,
         p.metadata?.stack,
-        p.view?.title,
-        p.view?.description,
+        p.view.title,
+        p.view.description,
         ...p.keywords,
       ],
       resolveProjectDate,
@@ -177,14 +161,8 @@
   }
 
   function renderWritings(writings) {
-    const themes = new Map([
-      ["the-political-maneuvering-of-claudius", "rome"],
-      ["ai-and-the-employee-firm-relationship", "office"],
-      ["stars", "stars"],
-      ["containerization", "harbor"],
-    ]);
     const card = (entry) => {
-      const scene = themes.get(entry.id);
+      const scene = IllustratedCatalog.writingScene(entry.id);
       const local = entry.source === "studio";
       const kind = entry.type === "blog" ? "Note" : "Essay";
       const title = escapeHtml(entry.title).replace("Employee-Firm", "<span>Employee-Firm</span>");

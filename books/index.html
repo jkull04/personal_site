@@ -16,6 +16,7 @@
     <script defer src="/js/book-data.js?v=book-editions-1"></script>
     <script defer src="/js/books.js?v=editions-1"></script>
   <script defer src="/js/reading-menu.js"></script>
+    <script defer src="/js/landmark.js"></script>
 <link rel="stylesheet" href="/css/illustrated.css">
 
     <link rel="stylesheet" href="/css/pixel.css">
@@ -41,7 +42,11 @@
       <section class="landmark" aria-labelledby="books-title">
         <figure>
           <div class="sky"><div class="monument" style="--ratio:1480/520;--art-width:103.784%;--art-x:-1.892%;--art-y:-45.385%">
-            <img src="/assets/illustrations/runtime/hero-books-hadrian.png" width="1536" height="1024" alt="Hadrian’s Library in Athens">
+            <span class="monument-art">
+              <img src="/assets/illustrations/runtime/hero-books-hadrian.png" width="1536" height="1024" alt="Hadrian’s Library in Athens">
+            </span>
+            <button type="button" class="place-toggle" aria-label="Landmark name and location" aria-expanded="false" aria-controls="place-details" aria-describedby="place-details" hidden></button>
+            <span class="place-details" id="place-details" hidden><strong>Hadrian’s Library</strong> <span>Athens, Greece</span></span>
           </div></div>
           <figcaption>A reasonably famous ancient house of books.</figcaption>
         </figure>

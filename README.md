@@ -235,6 +235,8 @@ Safety guard:
 - Loads only the JSON files needed by the current page (`site.json`, `works-substack.json`, `writings.json`) via `fetch`.
 - Hydrates site name/tagline text.
 - Renders searchable, filterable project and writing covers. Each collection sorts by date and displays up to 12 items before offering a Show more button.
+- Lately and the two indexes share project titles, summaries and essay scenes in `js/illustrated-catalog.js`. The homepage takes the most recent published essay by date after merging local editions, Studio posts and the Substack feed. A new essay without a scene gets a text card.
+- `js/landmark.js` reveals the name and location beside each monument. The main pages keep this information in their HTML alongside the illustration.
 - Bandon Scoring and Personal Website open illustrated pages under `/projects/`. Their scenes use `js/project-scenes.js` and the homepage dinosaur sheets.
 - `data/writings-illustrated.json` lists handcrafted editions under `writings/posts/<id>/`. The date, tags and abstract power the catalog. A matching `substackUrl` suppresses the corresponding feed card. Keep full HTML, citations and media in the edition directory. Updating the Substack feed refreshes discovery metadata, leaving the local editions and their editorial changes intact.
 - The public header and controls use `css/pixel.css` with locally hosted Jersey 10 and Atkinson Hyperlegible fonts. `css/edition.css` styles the three new reading pages. `js/writing-art.js` shares the cover scenes and pause controls with the articles.

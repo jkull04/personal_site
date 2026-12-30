@@ -13,6 +13,7 @@
     <script defer src="/js/dinos.js?v=20261020-stego-grounded-v6"></script>
     <script defer src="/js/content.js?v=editions-1"></script>
   <script defer src="/js/reading-menu.js"></script>
+    <script defer src="/js/landmark.js"></script>
 <link rel="stylesheet" href="/css/illustrated.css">
 
     <link rel="stylesheet" href="/css/pixel.css">
@@ -38,7 +39,11 @@
       <section class="landmark" aria-labelledby="contact-title">
         <figure>
           <div class="sky"><div class="monument" style="--ratio:1528/500;--art-width:100.524%;--art-x:0.000%;--art-y:-50.400%">
-            <img src="/assets/illustrations/runtime/hero-contact-delphi.png" width="1536" height="1024" alt="The Sanctuary of Apollo at Delphi">
+            <span class="monument-art">
+              <img src="/assets/illustrations/runtime/hero-contact-delphi.png" width="1536" height="1024" alt="The Sanctuary of Apollo at Delphi">
+            </span>
+            <button type="button" class="place-toggle" aria-label="Landmark name and location" aria-expanded="false" aria-controls="place-details" aria-describedby="place-details" hidden></button>
+            <span class="place-details" id="place-details" hidden><strong>Sanctuary of Apollo</strong> <span>Delphi, Greece</span></span>
           </div></div>
           <figcaption>A reasonably famous ancient place for important correspondence.</figcaption>
         </figure>

@@ -172,6 +172,9 @@ a:hover {
   font-size: clamp(2rem, 3.5vw, 2.65rem);
   line-height: 1.02;
 }
+.text > h2:first-child {
+  margin-top: 0;
+}
 .text .course {
   margin: 0.2rem 0 1.8rem;
   font-size: 1.06rem;

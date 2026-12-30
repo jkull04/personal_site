@@ -2,7 +2,7 @@
   'use strict';
   if (!document.querySelector('[data-collection="photography"]')) return;
   const $ = id => document.getElementById(id);
-  const list = $('collection-list'), search = $('collection-search'), count = $('collection-count');
+  const list = $('collection-list'), search = $('collection-search'), count = $('photo-search-status');
   const dialog = $('photo-viewer');
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const safeImage = path => /^(?:\/assets\/photography\/[a-zA-Z0-9_-]+\.jpg|https:\/\/jameskull-studio-storage\.fitzykull\.workers\.dev\/photos\/[a-f0-9]{64}\.jpg)$/.test(path || '') ? path : '';
@@ -233,7 +233,7 @@
     const term = search.value.trim().toLowerCase();
     const matches = entries.filter(photo => [photo.title,photo.caption,photo.location,photo.collection,photo.subgroup].join(' ').toLowerCase().includes(term));
     albums = PhotoData.grouped(matches);
-    count.textContent = `${albums.length} ${albums.length === 1 ? 'category' : 'categories'} · ${matches.length} ${photoWord(matches.length)}`;
+    count.textContent = term ? `${matches.length} matching ${photoWord(matches.length)}` : '';
     if (!matches.length) {
       list.innerHTML = `<div class="collection-empty"><h2>${entries.length ? 'No matching photos.' : 'A collection in the making.'}</h2><p>${entries.length ? 'Try another title, place, or category.' : 'Selected photographs will appear here.'}</p></div>`;
       return;

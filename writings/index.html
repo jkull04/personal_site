@@ -13,8 +13,10 @@
     <script defer src="/js/dinos.js?v=20261020-stego-grounded-v6"></script>
     <script defer src="/js/writing-data.js?v=projects-1"></script>
     <script defer src="/js/reading-menu.js"></script>
+    <script defer src="/js/landmark.js"></script>
     <script defer src="/js/writing-art.js?v=editions-1"></script>
-    <script defer src="/js/content.js?v=editions-1"></script>
+    <script defer src="/js/illustrated-catalog.js"></script>
+    <script defer src="/js/content.js?v=editions-2"></script>
     <link rel="stylesheet" href="/css/showcase.css?v=discovery-1" />
     <link rel="stylesheet" href="/css/illustrated.css" />
     <link rel="canonical" href="https://www.jameskull.com/writings/" />
@@ -42,7 +44,11 @@
       <section class="landmark" aria-labelledby="writings-title">
         <figure>
           <div class="sky"><div class="monument" style="--ratio:1484/528;--art-width:103.504%;--art-x:-1.617%;--art-y:-43.182%">
-            <img src="/assets/illustrations/runtime/hero-projects-forum.png" width="1536" height="1024" alt="The Roman Forum">
+            <span class="monument-art">
+              <img src="/assets/illustrations/runtime/hero-projects-forum.png" width="1536" height="1024" alt="The Roman Forum">
+            </span>
+            <button type="button" class="place-toggle" aria-label="Landmark name and location" aria-expanded="false" aria-controls="place-details" aria-describedby="place-details" hidden></button>
+            <span class="place-details" id="place-details" hidden><strong>Roman Forum</strong> <span>Rome, Italy</span></span>
           </div></div>
           <figcaption>A reasonably famous ancient place for sharing ideas.</figcaption>
         </figure>
