@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" id="top" class="defer-dino-atlases"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://www.jameskull.com/projects/shield-of-aeneas/">
+<title>The Shield of Aeneas | James Kull</title>
+<meta name="description" content="An interactive shield from Book 8 of the Aeneid, checked line by line by over 100 AI agents.">
+<meta property="og:title" content="The Shield of Aeneas">
+<meta property="og:description" content="An interactive shield from Book 8 of the Aeneid, checked line by line by over 100 AI agents.">
+<meta property="og:image" content="https://www.jameskull.com/assets/projects/shield-of-aeneas.webp">
+<meta property="og:url" content="https://www.jameskull.com/projects/shield-of-aeneas/">
+    <link rel="icon" type="image/svg+xml" href="/assets/pixels/laurel.svg" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/dinos.css?v=20261020-stego-grounded-v6" />
+    <script defer src="/js/dino-journeys.js?v=20261020-journeys-3"></script>
+    <script defer src="/js/dinos.js?v=20261020-stego-grounded-v6"></script>
+<script defer src="/js/reading-menu.js"></script>
+<link rel="stylesheet" href="/css/illustrated.css">
+
+    <link rel="stylesheet" href="/css/pixel.css?v=editions-4">
+
+  <script defer src="/js/actium.js?v=editions-4"></script>
+  <script defer src="/js/project-scenes.js?v=editions-4"></script></head>
+<body data-page="shield-of-aeneas" data-theme="shield-of-aeneas"><a class="skip-link" href="#main">Skip to content</a><header class="page-header site-shell">
+      <nav class="top-nav" aria-label="Primary">
+        <a class="brand" href="/" aria-label="James Kull home"><img src="/assets/pixels/laurel.svg" alt="" width="40" height="39"><span>James Kull</span></a>
+        <button id="menu" type="button" aria-controls="primary-list" aria-expanded="false" hidden>Menu</button>
+        <ul id="primary-list" class="nav-links">
+          <li><a class="is-active" aria-current="page" href="/projects/">Projects</a></li>
+          <li><a href="/writings/">Writings</a></li>
+          <li><a href="/books/">Books</a></li>
+          <li><a href="/photography/">Photos</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+<main id="main" class="case">
+  <header class="case-intro">
+    <a class="all" href="/projects/#work-shield-of-aeneas">All projects</a>
+    <h1>The Shield of Aeneas</h1>
+    <p><time datetime="2026-12-30">December 30, 2026</time> · Classics</p>
+    <div class="project-landscape">
+      <canvas class="panorama" aria-hidden="true" data-view="shield-of-aeneas"></canvas>
+      <a class="shield-reader" href="https://aeneas-painted-shield.kewlkat.chatgpt.site/" aria-label="Explore the interactive Shield of Aeneas">
+        <img src="/assets/projects/shield-of-aeneas.webp" width="1024" height="1024" alt="The painted shield of Aeneas with the Battle of Actium at its center">
+      </a>
+      <button class="motion" type="button" hidden></button>
+    </div>
+  </header>
+  <article class="case-body">
+    <div class="phases">
+        <section class="phase">
+          <h2>Problem</h2>
+          <p>Could all the details Vergil describes in Book 8 of the <em>Aeneid</em> fit on one shield?</p>
+        </section>
+        <section class="phase">
+          <h2>Approach</h2>
+          <p>Each of 100+ agents checked one line of Latin against the artwork and flagged anything missing.</p>
+        </section>
+        <section class="phase">
+          <h2>Output</h2>
+          <p>An interactive shield that pairs each scene with the Latin and its English translation.</p>
+        </section>
+    </div>
+    <div class="case-story">
+      <p>Compared to some of the other projects shown here, this one is relatively straightforward. However, I think that it is worth including on the site because it was a fun way for me to explore agent orchestration. In my Latin class this past semester, we spent a bunch of time translating the <em>Aeneid</em>, specifically focusing on Book 8. One particularly interesting thing we spent some time on was the ekphrasis of Aeneas’ shield, and in class we discussed how it would be nearly impossible to represent all of these details on a single physical shield. However, I was interested in seeing what an attempt would look like.</p>
+      <p>Initially, I thought it would be sufficient to craft a perfect image-gen prompt, but I found that it kept missing a bunch of the fine details. So instead, I decided that this would be a great chance for me to practice agent orchestration. I had 100+ agents each be accountable for one line of Latin, and their job was to flag to their section-manager agents whether their line was represented in the current version of the shield. If it was not, then the ‘art team’ would come in and generate an image to replace just that little section. The executive agent was responsible for making sure that each of the sections combined together seamlessly from a style perspective. While pretty simple, I think that this was a fun project that combined what we were doing in Latin with my technical interests.</p>
+      <div class="case-actions">
+        <a href="https://aeneas-painted-shield.kewlkat.chatgpt.site/">Explore the interactive shield</a>
+        <a href="/writings/posts/augustus-caesar/">Read the essay on Augustus</a>
+      </div>
+    </div>
+  </article>
+</main>
+<footer class="footer site-shell">
+      <p>James Kull | Classics and Economics, Washington and Lee University.</p>
+      <button class="footer-contact footer-copy copy-trigger" type="button" data-copy-email data-email="jkull@mail.wlu.edu">
+        Email
+      </button>
+    </footer></body></html>

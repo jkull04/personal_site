@@ -39,6 +39,24 @@ body:not([data-page="essay"]) {
   background: var(--bg);
   color: var(--ink);
 }
+[data-theme="shield-of-aeneas"] {
+  --paper: #ffefcd;
+  --letter: #4d321e;
+  --secondary: #77502d;
+  --service: url(/assets/projects/shield-of-aeneas.webp);
+}
+[data-theme="snowbound"] {
+  --paper: #193449;
+  --letter: #fff7df;
+}
+[data-theme="elegy"] {
+  --paper: #ece6fa;
+  --letter: #3e2f55;
+}
+[data-theme="actium"] {
+  --paper: #f8e6e9;
+  --letter: #4a2540;
+}
 [data-theme="bandon"] {
   --paper: #e1f4ed;
   --letter: #184b3f;
@@ -824,6 +842,36 @@ body[data-page="essay"] .toc-bar .return {
 .project-landscape .dino.dino--longneck {
   bottom: 5%;
 }
+/* The reader link uses the same painted shield as the project card. */
+.shield-reader,
+[data-theme="shield-of-aeneas"] .project-landscape:has(.folio)::after {
+  position: absolute;
+  inset: 0;
+  height: 92%;
+  aspect-ratio: 1;
+  width: auto;
+  margin: auto;
+}
+.shield-reader {
+  display: block;
+  pointer-events: auto;
+  border-radius: 50%;
+  z-index: 3;
+}
+.shield-reader img {
+  width: 100%;
+  height: auto;
+}
+.shield-reader:hover {
+  filter: brightness(1.08);
+}
+[data-theme="shield-of-aeneas"] .project-landscape:has(.folio)::after {
+  content: "";
+  background: var(--service) center/contain no-repeat;
+}
+[data-theme="shield-of-aeneas"] .project-landscape .motion {
+  pointer-events: auto;
+}
 .book-cover-grid {
   --shelf-space: 32px;
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -1451,7 +1499,7 @@ body .writing-row .card-meta {
 #writings-list .writing-row:focus-within {
   --edge: var(--red);
 }
-body .writing-row[data-theme="stars"] {
+#writings-list .writing-row:is([data-theme="stars"], [data-theme="snowbound"]):not(:focus-within) {
   --edge: #172444;
 }
 body .project-card {
@@ -1789,7 +1837,7 @@ body:is([data-theme], [data-page="essay"]) .page-header.site-shell {
   background: var(--paper);
   padding-inline: max(var(--gutter), calc((100% - var(--column)) / 2));
 }
-body:is([data-page="bandon"], [data-page="personal-website"]) {
+body:is([data-page="bandon"], [data-page="personal-website"], [data-page="shield-of-aeneas"]) {
   --ink: var(--letter);
   --bg: color-mix(in srgb, var(--paper) 50%, white);
 }

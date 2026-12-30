@@ -440,6 +440,151 @@
       box(i,y-a+3,8,a+5,'#63663b');box(i,y-a+2,6,2,'#978841');box(i,y+1+rand(4),10,6,'#404e38');
     }
   }
+  function elegy() {
+    const m=round(w/2), edge=m-Math.min(66,round(w*.245));
+    const cream='#fff0c9', stone='#edbe9f', shadow='#ac7682', dark='#674768';
+    const leaf='#31565a', ivy='#57816c', mint='#92ab70', pink='#ee526a';
+    const water='#65cbd0', pool='#348ea3', foam='#e1ffff';
+    // Sunset over the far wall of the peristyle.
+    shape('#f9d2d5',[0,22,w,15],[m-44,18,70,4],[m-52,21,99]);
+    shape('#ffdfbb',[0,27,w,10],[m-54,24,79,3],[m-46,23,49]);
+    disc(m-34,23,10,'#ffd2a5');disc(m-34,23,8,'#fff3bc');
+    shape('#fff6ec',[m-55,14,24],[m-50,12,13,2],[m-47,11,6],[m-28,14,5],
+      [m+17,17,35],[m+28,15,19,2],[m+32,14,9],[m+52,17,4]);
+    ridge(36,[[0,11],[.18,14],[.29,10],[.35,8],[.51,5],[.6,11],[.69,9],[.8,14],[1,8]],'#d29db5');
+    for(let x=-6;x<w;x+=5+rand(6)){
+      const y=34-rand(6);
+      shape('#b37c96',[x,y,13,10],[x+2,y-2,8,2]);
+      shape('#ffd4af',[x,y,6,10],[x+1,y-1,4]);
+      shape('#986b8e',[x+1,y+2,1,2],[x+4,y+2,1,2],[x-1,y,13]);
+    }
+    for(const [x,y] of [[-23,9],[-16,6],[30,10],[38,7],[43,11]]){
+      shape('#855c83',[m+x-2,y,2],[m+x,y+1,1],[m+x+1,y,2]);
+    }
+    // Low garden wall, warm paving and a pool widening toward the viewer.
+    shape(shadow,[0,38,w,22]);shape(stone,[0,37,w,2],[0,42,w,18]);
+    shape(cream,[0,37,w],[0,42,w],[0,47,w],[0,55,w]);
+    for(let x=-14;x<w;x+=14)box(x,39,2,3,stone);
+    for(let j=-6;j<=6;j++)line(m+11*j,42,m+28*j,60,shadow);
+    for(let y=44;y<60;y++){
+      const r=37+round((y-44)*1.8);
+      box(m-r-6,y,r*2+13,1,shadow);
+      box(m-r-5,y,r*2+11,1,cream);
+      box(m-r-2,y,r*2+5,1,dark);
+      box(m-r,y,r*2+1,1,y<47?pool:water);
+    }
+    for(let i=0;i<90;i++){
+      const y=46+rand(14),r=29+round((y-44)*1.8);
+      box(m+rand(2*r)-r+Math.sin(i+time)*2,y,2+rand(6),1,[pool,'#4db1ba','#a4ebe0'][rand(3)]);
+    }
+    function rose(x,y){
+      shape('#a63758',[x-2,y-1,5,3],[x-1,y+2,3]);
+      shape(pink,[x-1,y-2,3,4],[x-2,y-1,2,2],[x+2,y,1]);
+      shape('#ffa386',[x-1,y-2,3],[x-2,y-1,1,2],[x,y,1]);
+      box(x+1,y-1,1,1,cream);
+    }
+    function leaves(x,y){
+      shape(leaf,[x-3,y,7,3],[x-2,y+3,5],[x-2,y-2,4,2]);
+      shape(ivy,[x-3,y-1,3,2],[x-1,y,2,2],[x+2,y-2,2,2]);
+      shape(mint,[x-4,y-2,2],[x+1,y-1,2]);
+    }
+    for(const flip of [false,true])at(flip?w:0,0,()=>{
+      for(const [x,size] of [[edge+6,24],[edge+13,16],[edge-17,20]]){
+        for(let i=0;i<size;i++){
+          const a=round(Math.sin(Math.PI*(i/size)**.62)*3);
+          box(x-a,41-i,2*a+1,1,leaf);box(x,41-i,a+rand(2),1,ivy);
+        }
+      }
+      for(let x=-2;x<edge+17;x+=3)leaves(x,40-rand(4));
+      // Fluted columns and carved capitals under the flowering vines.
+      const count=Math.max(2,1+round(edge/32)), gap=(edge-14)/(count-1);
+      shape(dark,[0,6,edge+2,7]);shape(stone,[0,5,edge+4,2],[0,9,edge+2,2]);
+      box(0,5,edge+4,1,cream);
+      for(let i=0;i<count-1;i++){
+        const x=round(edge-8-(i+.5)*gap);
+        // Bronze lamps suspended from the lintel.
+        shape(dark,[x,12,1,10],[x-4,22,9],[x-3,23,7],[x-1,24,3]);
+        shape('#f5995a',[x-2,19,5,3],[x-1,17,3,2],[x-3,22,6]);
+        shape(cream,[x,18,1,4],[x-1,20,3,2]);
+      }
+      for(let i=0;i<count;i++){
+        const x=round(edge-8-i*gap);
+        shape(dark,[x-6,13,13,33],[x-8,12,17,4],[x-9,45,19,3]);
+        shape(shadow,[x-5,15,11,29],[x-7,13,15,2],[x-7,43,15,3]);
+        shape(stone,[x-2,17,8,26],[x-7,12,15,2],[x-6,15,13],[x-6,43,14,2],[x-7,46,16]);
+        shape(cream,[x+4,17,2,26],[x,17,1,26],[x-5,16,12],[x-5,43,13],[x,45,9]);
+        for(let j=-4;j<4;j+=3)box(x+j,18,1,24,shadow);
+        for(const dx of [-6,5]){
+          box(x+dx-1,13,4,3,cream);box(x+dx,14,2,2,shadow);
+        }
+        const length=6+rand(12), vine=x+(i?-5:5);
+        if(i===0||i===count-1){
+          for(let j=0;j<length;j+=2)leaves(vine+round(Math.sin(j*.5)*2),10+j);
+          rose(vine,13);if(length>12)rose(vine-1,21);
+        }
+      }
+      for(let x=-2;x<=edge+2;x+=3)leaves(x,5+rand(5));
+      for(let x=3;x<edge+1;x+=8+rand(5))rose(x,4+rand(6));
+      // Flowerbeds spill over the corners of the pavement.
+      for(let x=-3;x<edge;x+=3){
+        const y=round(46+x*14/edge)+rand(3);
+        box(x,y,5,15,leaf);leaves(x,y);
+        if(!rand(3))rose(x,y);
+      }
+      for(let x=0;x<edge-10;x+=7)leaves(x,55+rand(5));
+      for(let x=4;x<edge-8;x+=9+rand(5))rose(x,49+round(8*x/edge)+rand(3));
+    },1,flip);
+    // Marble basins with a ribbed underside and a turned pedestal.
+    at(m,0,()=>{
+      function basin(y,r){
+        for(let i=0;i<7;i++){
+          const a=r-round((r-4)*(i/6)**1.5);
+          box(-a,y+i,2*a+1,1,dark);
+          box(-a+1,y+i,2*a-2,1,i<3?stone:shadow);
+          box(-a+1,y+i,a,1,i<3?cream:stone);
+          if(i>2)for(let j=-3;j<=3;j++)box(j*a/4,y+i,1,1,j<0?cream:dark);
+        }
+        shape(dark,[-r-1,y-2,r*2+3,3],[-r+3,y-3,r*2-5]);
+        shape(water,[-r,y-2,r*2+1],[-r+5,y-3,r*2-9]);
+        shape(cream,[-r,y-1,r*2+1,2],[-r+2,y+2,r*2-5]);
+        box(-r,y+1,2*r+1,1,shadow);
+      }
+      shape(dark,[-3,18,7,31],[-6,41,13,8],[-9,47,19,3],[-12,49,25,2]);
+      shape(stone,[-2,19,5,29],[-5,41,11,7],[-8,47,17,2],[-11,49,23]);
+      shape(cream,[-2,19,2,28],[-5,39,3,8],[-5,27,11,2],[-8,47,15],[-11,49,15]);
+      shape(shadow,[2,19,1,26],[4,41,2,6],[-5,43,11],[-6,46,13]);
+      basin(32,21);basin(17,11);
+      shape(dark,[-5,14,11],[-3,12,7,2],[-2,10,5,2]);
+      shape(stone,[-4,13,9],[-2,11,5,2]);
+      shape(cream,[-4,13,4],[-2,11,2,2]);
+      shape(shadow,[-5,28,11],[-5,42,11],[0,43,2,4]);
+      shape(dark,[-3,23,1,4],[3,23,1,4],[-6,27,1,2],[5,27,1,2],[-6,39,1,7],[5,39,1,7]);
+      shape(foam,[-10,51,14],[6,51,7]);
+      function spill(x,y,depth,reach,phase){
+        for(let i=0;i<depth;i++){
+          const dx=round(reach*Math.sqrt(i/depth)),a=x+dx;
+          const glint=(i+phase+12-Math.floor(time*13)%12)%6;
+          box(a-1,y+i,3,1,pool);box(a,y+i,2,1,water);
+          box(a,y+i,1,1,glint<3?foam:'#9fe6ed');
+        }
+        const a=x+reach,b=y+depth,t=round(Math.sin(phase+time*5)*2);
+        shape(foam,[a-4,b,9],[a-1,b-1,4],[a+3,b-2+t,1],[a-3,b-3-t,1]);
+        if(b>40)shape(foam,[a-6-t,b+2,4],[a+4+t,b+2,3]);
+      }
+      for(const side of [-1,1]){
+        at(0,0,()=>{
+          for(let i=0;i<9;i++){
+            const y=round(7+(i-3)**2*.29);
+            box(i,y,1,2,pool);box(i,y,1,1,water);
+          }
+          box(0,6,2,5,pool);box(0,6,1,5,foam);
+          const drop=Math.floor(time*9+(side+1)*2)%7;
+          box(4+drop,4+round(drop*drop*.24),1,1,drop<4?pool:water);
+          spill(10,16,13,4,side+1);spill(20,31,19,6,side+3);spill(13,33,18,2,side+5);
+        },1,side<0);
+      }
+    });
+  }
   function office() {
     const y=h-7,edge=w-88;
     // Office window at left, with a city beyond it.
@@ -788,7 +933,105 @@
     shortsea:()=>passage('shortsea'), beacon:()=>passage('beacon'), sunset
   };
 
-  const covers={harbor:harborCover,office,rome,stars};
+  // The blizzard in the opening paragraph. Keep the house in the center on narrow cards.
+  function snowbound() {
+    const mid=round(w/2);
+    box(0,0,w,h,'#193449');
+    for(const [y,color] of [[12,'#20405a'],[20,'#2a506d'],[30,'#406789'],[40,'#698eaa']]){
+      box(0,y,w,h-y,color);
+      for(let x=0;x<w;x+=8) box(x,y-rand(3),7+rand(20),4,color);
+    }
+    ridge(53,[[0,18],[.07,25],[.14,15],[.21,22],[.34,10],[.48,3],[.62,9],[.7,19],[.74,15],[.86,30],[.96,13],[1,15]],'#385775');
+    ridge(58,[[0,25],[.11,18],[.19,16],[.27,8],[.52,1],[.71,7],[.88,16],[1,23]],'#294963');
+    for(let x=0;x<w;x+=2+rand(3)){
+      const top=52-15*Math.abs(2*x/w-1)-rand(12);
+      for(let j=0;j<5;j++)box(x-j,top+j*3,j*2+1,12,'#213f56');
+    }
+    const snow='#dfedf5',shade='#92b8d5',blue='#b8d3e7';
+    ridge(62,[[0,13],[.16,7],[.33,9],[.52,3],[.78,8],[.92,7],[1,13]],blue);
+    ridge(68,[[0,12],[.22,6],[.46,9],[.57,8],[.83,2],[1,8]],snow);
+
+    function fir(x,y,height,lit){
+      const dark=lit?'#122e42':'#19394f', green=lit?'#1e4556':'#2c5366';
+      box(x-1,y-height,3,height,dark);
+      for(let i=1;i<=5;i++){
+        const n=round(height*(.073+i*.038)),base=y-height+round(height*(i*.17+.035));
+        for(let j=0;j<=n;j++) {
+          const edge=base-n+j;
+          box(x-j,edge,2*j+1,2,green);
+          box(x,edge,j+1,2,dark);
+          if(j<n*.84){
+            box(x-j,edge,Math.max(2,round(j*.65)),2,lit?snow:blue);
+            box(x+round(j*.34),edge,Math.max(1,round(j*.7)),2,shade);
+          }
+        }
+        box(x-n+2,base,2*n-3,2,dark);
+        box(x-round(n*.49),base+1,n,2,dark);
+      }
+      shape(lit?snow:blue,[x,y-height,1,3],[x-1,y-height+2,3,2]);
+    }
+    for(let x=-4;x<w;x+=8+rand(9)){
+      const d=Math.abs(mid-x);
+      if(d>32)fir(x,55+rand(7),20+rand(21),false);
+    }
+    // Lamplight, timber siding, a steep roof and a smoking chimney.
+    at(mid,62,()=>{
+      shape(shade,[-51,0,94,2],[-40,2,74,1],[-34,-1,79]);
+      shape('#ffdda0',[-23,1,15,2],[-26,3,20],[4,0,10,2],[18,0,14,1]);
+      for(let i=0;i<15;i++){
+        const t=(i+time*1.4)%15;
+        box(12+t*1.4+Math.sin(t)*1.5,-42-t,4+t*.43,2,t>11?'#304d65':'#50718b');
+      }
+      shape('#2e3041',[10,-41,7,15],[9,-42,9,2]);
+      shape('#914e3d',[11,-40,4,11],[15,-39,1,3]);
+      shape(snow,[9,-43,8],[10,-44,5]);
+      box(-31,-21,62,21,'#3f2e36');
+      for(let i=-19;i<0;i+=3){
+        box(-30,i,31,2,'#a3583c');
+        box(2,i,28,2,'#724039');
+      }
+      for(let i=0;i<19;i++){
+        box(-15-i,-38+i,33+2*i,2,'#273e54');
+        box(-15-i,-38+i,i*2+1,1,'#834535');
+        box(-15+i,-38+i,33,2,i<14?snow:blue);
+        box(-15-i,-38+i,3,2,snow);
+        box(-14+i,-37+i,2,2,shade);
+      }
+      shape('#192e40',[-36,-19,6,2],[1,-19,35,3],[-32,-2,64,2],[-32,-18,2,17],[0,-19,2,19],[30,-18,2,17]);
+      shape(blue,[6,-19,1,4],[14,-19,2,2],[26,-19,1,3],[30,-19,1,2],[-34,-19,1,3]);
+      for(const [x,y,n] of [[-18,-27,5],[-26,-14,11],[6,-13,8],[19,-13,8]]){
+        box(x-1,y-1,n+2,n+2,'#312734');
+        box(x,y,n,n,'#ffb54e');
+        box(x+1,y+1,n-2,n-2,'#ffec9b');
+        box(x+Math.floor(n/2),y,1,n,'#9b4b2f');
+        box(x,y+Math.floor(n/2),n,1,'#9b4b2f');
+        box(x-1,y+n,n+2,1,snow);
+      }
+      shape('#302636',[-12,-15,9,15],[-13,-15,11,1]);
+      box(-10,-13,5,13,'#754139');
+      shape('#ffce76',[-10,-12,5,5],[-6,-5,1,1]);
+      shape(snow,[-13,-16,11],[-33,-2,6,2],[-35,-1,9,2],[25,-1,9,2],[29,-2,3]);
+    });
+    for(let i=0;i<9;i++) {
+      const x=mid-7+i*i*.45+(i%2?2:-2);
+      box(x,64+i*2,2+i*.37,1,shade);
+    }
+    for(const d of [-1,1]){
+      fir(mid+d*47,64,41,true);
+      fir(mid+d*(w*.31),69,56,true);
+      fir(mid+d*(w*.39),71,44,true);
+      fir(mid+d*(w*.45),77,67,true);
+    }
+    ridge(84,[[0,15],[.11,10],[.26,6],[.39,1],[.56,0],[.69,6],[.88,8],[1,14]],blue);
+    ridge(84,[[0,13],[.11,8],[.23,4],[.36,0],[.68,0],[.77,4],[.9,5],[1,12]],'#f3f9fa');
+    for(let i=0;i<w*.96;i++){
+      const speed=6+rand(10),y=(rand(h)+time*speed)%h;
+      const x=(rand(w)+time*speed*.57+Math.sin(time+y*.2)*1.6)%w;
+      box(x,y,i%17?1:2,1,i%3?snow:shade);
+    }
+  }
+
+  const covers={snowbound,harbor:harborCover,office,rome,stars,elegy,actium:()=>window.drawActium(g,time,"essay")};
   // A single clock draws only visible scenes. Reconnect after the list is filtered.
   const scenes=new Map();
   const running=new Set();
@@ -816,6 +1059,15 @@
       w=heroW=canvas.width=background.width=round(b.width/px);
       h=heroH=canvas.height=background.height=round(b.height/px);
       tide=h-(narrow?36:35);paintPort();
+    } else if (s.key === 'elegy') {
+      s.node.width=Math.max(186,round(b.width*60/b.height));
+      s.node.height=60;
+    } else if (s.key === 'snowbound') {
+      s.node.width=Math.max(182,round(b.width*84/b.height));
+      s.node.height=84;
+    } else if (s.key === 'actium') {
+      s.node.width=Math.max(220,round(b.width*100/b.height));
+      s.node.height=100;
     } else {
       const v=s.node.classList;
       const small=matchMedia('(max-width:560px)').matches;

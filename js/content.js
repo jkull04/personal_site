@@ -165,7 +165,7 @@
       const scene = IllustratedCatalog.writingScene(entry.id);
       const local = entry.source === "studio";
       const kind = entry.type === "blog" ? "Note" : "Essay";
-      const title = escapeHtml(entry.title).replace("Employee-Firm", "<span>Employee-Firm</span>");
+      const title = escapeHtml(entry.cardTitle || entry.title).replace("Employee-Firm", "<span>Employee-Firm</span>");
       return `<article class="writing-row" data-theme="${scene || "plain"}">
         <div class="row-main">
           <h2><a class="card-cta" href="${escapeHtml(entry.href)}">${title}${local ? "" : '<span class="sr-only"> on Substack</span>'}</a></h2>
@@ -178,7 +178,7 @@
       writings,
       "writings",
       card,
-      (e) => [e.abstract, e.type === "blog" ? "note" : "essay"],
+      (e) => [e.cardTitle, e.abstract, e.type === "blog" ? "note" : "essay"],
       (e) => e.date,
     );
   }

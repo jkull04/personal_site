@@ -11,6 +11,79 @@ body[data-theme="rome"] {
   --bg: #fff8ee;
   --tone: #854b27;
 }
+body[data-theme="snowbound"] {
+  --bg: #f3f9fa;
+  --tone: #37536a;
+}
+[data-theme="snowbound"] .reading {
+  --ink: #193449;
+  color: var(--ink);
+}
+[data-theme="snowbound"] .opening h1 {
+  text-wrap: balance;
+}
+.learning-diagram a {
+  display: block;
+  cursor: zoom-in;
+}
+.learning-diagram summary {
+  width: fit-content;
+  padding-block: 0.65rem;
+  font-size: 1.05rem;
+  color: var(--tone);
+  cursor: pointer;
+}
+body[data-theme="elegy"] {
+  --bg: #fbf9ff;
+  --tone: #665182;
+}
+[data-theme="elegy"] .opening h1 {
+  max-width: min(18em, 100% - 2 * var(--gutter));
+  font-size: clamp(1.85rem, 4.1vw, 3.65rem);
+  text-wrap: balance;
+}
+body[data-theme="actium"] {
+  --bg: #fff9f6;
+  --tone: #7a4152;
+  --service: url(/assets/projects/shield-of-aeneas.webp);
+}
+[data-theme="actium"] .opening h1 {
+  max-width: min(13.5em, 100% - 2 * var(--gutter));
+  text-wrap: balance;
+}
+:is([data-theme="elegy"], [data-theme="actium"]) .opening h1 em {
+  font-style: normal;
+}
+.text .verse {
+  display: grid;
+  gap: 0.22rem;
+}
+.verse > div {
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+}
+.verse-number {
+  margin-left: 0.6em;
+  color: var(--tone);
+  font-size: 0.85em;
+}
+[data-page="edition"] .course#essay {
+  scroll-margin-top: 3rem;
+}
+[data-theme="actium"] .text li a:not([role]) {
+  display: inline;
+  padding: 0;
+  text-decoration: underline;
+}
+@media (max-width: 1040px) {
+  [data-theme="actium"] .references {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.15em 0.4em;
+    font-size: clamp(0.92rem, 4vw, 1.07rem);
+  }
+}
 body[data-theme="stars"] {
   --paper: #162545;
   --bg: #101f38;

@@ -1,5 +1,12 @@
 [
   {
+    "id": "project-shield-of-aeneas",
+    "projectId": "shield-of-aeneas",
+    "imageSrc": "/assets/projects/shield-of-aeneas.webp",
+    "imageAlt": "The painted shield of Aeneas with the Battle of Actium at its center",
+    "demoUrl": "https://aeneas-painted-shield.kewlkat.chatgpt.site/"
+  },
+  {
     "id": "home",
     "projectId": "personal-website-project",
     "writingId": "ai-and-the-employee-firm-relationship",

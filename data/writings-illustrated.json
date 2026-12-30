@@ -8,6 +8,31 @@
     "tags": "Economics, History"
   },
   {
+    "id": "some-good-things-take-time",
+    "type": "blog",
+    "title": "(Some) Good Things Take Time",
+    "abstract": "Some things that used to take months now take minutes. Other things that used to take months now take… months.",
+    "date": "2026-12-30",
+    "tags": "AI, Learning"
+  },
+  {
+    "id": "augustus-caesar",
+    "type": "essay",
+    "title": "Augustus Caesar’s Dual Depiction in Aeneid VIII",
+    "abstract": "The twin flames of Actium and the two sides of Augustus in Virgil’s account of Aeneas’ shield.",
+    "date": "2026-12-28",
+    "tags": "Classics, History"
+  },
+  {
+    "id": "ovid-and-propertius",
+    "type": "essay",
+    "title": "How Ovid and Propertius’ Lovers are Depicted With Qualities that are Fundamentally Different than Augustus’ Perfect Ruler in Res Gestae",
+    "cardTitle": "Ovid, Propertius, and the Ideal Roman Ruler",
+    "abstract": "How the lovers of Roman elegy challenge the ideal of power, piety, and military glory in Augustus’ Res Gestae.",
+    "date": "2026-12-10",
+    "tags": "Classics, Literature"
+  },
+  {
     "id": "ai-and-the-employee-firm-relationship",
     "type": "blog",
     "title": "AI and the Employee-Firm Relationship",

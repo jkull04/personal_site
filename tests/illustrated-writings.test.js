@@ -83,7 +83,7 @@ test('Lately follows the publication date of essays and prefers a local edition 
 });
 
 test('the project detail headings and descriptions match their shared cards', () => {
-  for (const id of ['personal-website-project', 'd21b9e28-3d6e-4c2b-94f9-2e37eda666b6']) {
+  for (const id of ['personal-website-project', 'd21b9e28-3d6e-4c2b-94f9-2e37eda666b6', 'shield-of-aeneas']) {
     const { slug, title, description } = catalog.projectCard({ id });
     const page = readFileSync(join(__dirname, '..', 'projects', slug, 'index.html'), 'utf8');
     assert.ok(page.includes('<h1>' + title + '</h1>'));
@@ -92,4 +92,66 @@ test('the project detail headings and descriptions match their shared cards', ()
   const plain = catalog.projectCard({ title: 'New project', problem: 'A new problem' });
   assert.equal(plain.title, 'New project');
   assert.equal(plain.description, 'A new problem');
+});
+
+function checkFootnotes(page, count) {
+  const refs = [...page.matchAll(/id="ref-(\d+)" href="#note-(\d+)" role="doc-noteref"/g)];
+  assert.equal(refs.length, count);
+  refs.forEach(([, from, to], index) => {
+    assert.equal(from, String(index + 1));
+    assert.equal(from, to);
+    assert.ok(page.includes('href="#ref-' + from + '" role="doc-backlink"'));
+  });
+}
+
+test('the Ovid essay keeps its full title and all 15 two-way footnotes', () => {
+  const entry = editions.find(e => e.id === 'ovid-and-propertius');
+  const page = editionPage(entry.id);
+  assert.equal(entry.date, '2026-12-10');
+  assert.ok(page.includes('datetime="' + entry.date + '"'));
+  assert.ok(page.includes('<title>' + entry.title + ' | James Kull</title>'));
+  assert.equal(catalog.writingScene(entry.id), 'elegy');
+  checkFootnotes(page, 15);
+});
+
+test('the winter note includes the source, finished diagram and original sketch', () => {
+  const entry = editions.find(e => e.id === 'some-good-things-take-time');
+  const page = editionPage(entry.id);
+  assert.equal(entry.type, 'blog');
+  assert.equal(catalog.writingScene(entry.id), 'snowbound');
+  assert.ok(page.includes('href="https://www.pewresearch.org/short-reads/2026/03/12/'));
+  assert.ok(page.includes('<summary>Original sketch</summary>'));
+  for (const file of ['obfuscation-layer.png', 'sketch.png']) {
+    assert.ok(page.includes('href="' + file + '"'));
+    assert.ok(page.includes('src="' + file + '"'));
+    assert.ok(existsSync(join(__dirname, '..', 'writings', 'posts', entry.id, file)));
+  }
+});
+
+test('the Augustus essay keeps both appendices and all 19 two-way footnotes', () => {
+  const entry = editions.find(e => e.id === 'augustus-caesar');
+  const port = editions.find(e => e.id === 'containerization');
+  assert.equal(Date.parse(port.date) - Date.parse(entry.date), 2 * 86400000);
+  const page = editionPage(entry.id);
+  assert.ok(page.includes('datetime="' + entry.date + '"'));
+  assert.equal(catalog.writingScene(entry.id), 'actium');
+  checkFootnotes(page, 19);
+  assert.match(page, /class="verse" lang="la"/);
+  assert.match(page, /antony-hercules\.png/);
+  assert.match(page, /The Trustees of the British Museum/);
+  assert.match(page, /creativecommons\.org\/licenses\/by-nc-sa\/4\.0\//);
+});
+
+test('the shield project and the first Augustus note share the public reader', () => {
+  const id = 'shield-of-aeneas';
+  const studio = require('../data/writings-local.json');
+  const display = require('../data/showcase.json').find(item => item.projectId === id && item.demoUrl);
+  const entry = writing.projects(studio, []).find(e => e.id === id);
+  const project = readFileSync(join(__dirname, '..', 'projects', id, 'index.html'), 'utf8');
+  assert.equal(catalog.projectCard(entry).slug, id);
+  assert.ok(writing.markdown(entry.body).split('\n').every(p => project.includes(p)));
+  assert.ok(project.includes('href="' + display.demoUrl + '"'));
+  assert.ok(project.includes('src="' + display.imageSrc + '"'));
+  assert.ok(editionPage('augustus-caesar').includes('href="' + display.demoUrl.replace(/\/$/, '') + '"'));
+  assert.ok(editionPage(id).includes('url=/projects/' + id + '/'));
 });

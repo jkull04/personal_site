@@ -2,6 +2,12 @@
 ((root) => {
   "use strict";
   const projects = new Map([
+    ["shield-of-aeneas", {
+      slug: "shield-of-aeneas",
+      title: "The Shield of Aeneas",
+      description: "An interactive shield from Book 8 of the Aeneid, checked line by line by over 100 AI agents.",
+      topic: "Classics",
+    }],
     ["d21b9e28-3d6e-4c2b-94f9-2e37eda666b6", {
       slug: "bandon",
       title: "Bandon Scoring",
@@ -20,6 +26,9 @@
     ["ai-and-the-employee-firm-relationship", "office"],
     ["stars", "stars"],
     ["containerization", "harbor"],
+    ["some-good-things-take-time", "snowbound"],
+    ["augustus-caesar", "actium"],
+    ["ovid-and-propertius", "elegy"],
   ]);
 
   function projectCard(project) {

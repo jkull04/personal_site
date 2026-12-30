@@ -1,5 +1,20 @@
 [
   {
+    "id": "shield-of-aeneas",
+    "title": "The Shield of Aeneas",
+    "subtitle": "",
+    "abstract": "An interactive shield from Book 8 of the Aeneid, checked line by line by over 100 AI agents.",
+    "date": "2026-12-30",
+    "type": "project",
+    "tags": "Classics, Latin, Vergil, Virgil, AI, Agent orchestration",
+    "body": "Compared to some of the other projects shown here, this one is relatively straightforward. However, I think that it is worth including on the site because it was a fun way for me to explore agent orchestration. In my Latin class this past semester, we spent a bunch of time translating the *Aeneid*, specifically focusing on Book 8. One particularly interesting thing we spent some time on was the ekphrasis of Aeneas’ shield, and in class we discussed how it would be nearly impossible to represent all of these details on a single physical shield. However, I was interested in seeing what an attempt would look like.\n\nInitially, I thought it would be sufficient to craft a perfect image-gen prompt, but I found that it kept missing a bunch of the fine details. So instead, I decided that this would be a great chance for me to practice agent orchestration. I had 100+ agents each be accountable for one line of Latin, and their job was to flag to their section-manager agents whether their line was represented in the current version of the shield. If it was not, then the ‘art team’ would come in and generate an image to replace just that little section. The executive agent was responsible for making sure that each of the sections combined together seamlessly from a style perspective. While pretty simple, I think that this was a fun project that combined what we were doing in Latin with my technical interests.",
+    "substackUrl": "",
+    "published": true,
+    "problem": "Could all the details Vergil describes in Book 8 of the Aeneid fit on one shield?",
+    "approach": "Each of 100+ agents checked one line of Latin against the artwork and flagged anything missing.",
+    "output": "An interactive shield that pairs each scene with the Latin and its English translation."
+  },
+  {
     "id": "d21b9e28-3d6e-4c2b-94f9-2e37eda666b6",
     "title": "Bandon Scoring Project",
     "subtitle": "",

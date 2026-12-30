@@ -400,14 +400,18 @@
         rect(x, 91 - rand(6), 2, 2, "#ffbd55");
       }
   }
-  // Use the same standing and walking sheets and CSS frames as the home arena.
-  // The sprites sit at display resolution, independent of the landscape pixel grid.
-  function visitors(s) {
+  function landscape(s) {
     const ground = document.createElement("div");
     ground.className = "project-landscape";
     ground.setAttribute("aria-hidden", "true");
     s.node.before(ground);
     ground.append(s.node);
+    return ground;
+  }
+  // Use the same standing and walking sheets and CSS frames as the home arena.
+  // The sprites sit at display resolution, independent of the landscape pixel grid.
+  function visitors(s) {
+    const ground = landscape(s);
     s.visitors = [
       ["stego", 0.225, 15],
       ["raptor", 0.47, 29],
@@ -449,7 +453,11 @@
     seed = 126;
     g.clearRect(0, 0, w, 100);
     g.imageSmoothingEnabled = false;
-    (s.node.dataset.view === "bandon" ? bandon : arena)();
+    switch (s.node.dataset.view) {
+      case "bandon": bandon(); break;
+      case "personal-website": arena(); break;
+      case "shield-of-aeneas": window.drawActium?.(g, t, "shield"); break;
+    }
     position(s);
   }
   function resize(s) {
@@ -516,7 +524,11 @@
         visible: false,
         elapsed: 0,
       };
-      if (node.dataset.view === "personal-website") visitors(s);
+      if (node.dataset.view === "personal-website") {
+        visitors(s);
+        if (!assets.arena) loadArena();
+      }
+      if (node.dataset.view === "shield-of-aeneas" && !s.large) landscape(s);
       scenes.set(node, s);
       resize(s);
       sizing.observe(node);
@@ -561,10 +573,12 @@
   });
   document.addEventListener("projectdraw", connect);
   connect();
-  const img = new Image();
-  img.onload = () => {
-    assets.arena = img;
-    for (const s of scenes.values()) draw(s);
-  };
-  img.src = "/assets/illustrations/runtime/hero-home-arena-960.webp";
+  function loadArena() {
+    const img = new Image();
+    img.onload = () => {
+      assets.arena = img;
+      for (const s of scenes.values()) if (s.visitors) draw(s);
+    };
+    img.src = "/assets/illustrations/runtime/hero-home-arena-960.webp";
+  }
 })();
