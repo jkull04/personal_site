@@ -116,10 +116,6 @@
   z-index: 4;
 }
 
-.home-page #home-title {
-  font-size: clamp(2.45rem, 5.2vw, 3.55rem);
-}
-
 .home-page .home-intro {
   display: grid;
   gap: 10px;
@@ -1319,7 +1315,6 @@
   .home-page .nav-links a.is-active { text-decoration: underline; text-underline-offset: 5px; }
   .home-page .hero--arena { padding-top: 36px; gap: 40px; }
   .home-page .home-identity { gap: 18px; }
-  .home-page #home-title { font-size: clamp(2rem, 8.5vw, 2.125rem); }
   .home-page .home-intro { font-size: 1rem; gap: 16px; line-height: 1.55; }
   .home-page .home-interests { font-size: 1rem; }
   .home-page .arena-stage { gap: 32px; }
