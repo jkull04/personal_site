@@ -1,5 +1,20 @@
 [
   {
+    "title": "The Da Vinci Code",
+    "author": "Dan Brown",
+    "catalogKey": "/works/OL76837W",
+    "coverId": 12392336,
+    "editionKey": "/books/OL35696920M",
+    "coverSrc": "",
+    "year": "2003",
+    "id": "31b985c5-e7cf-4968-9fd2-60091a5d5b4d",
+    "status": "Read",
+    "finished": "2026-12-27",
+    "rating": "3.5",
+    "note": "",
+    "published": true
+  },
+  {
     "title": "The King Must Die",
     "author": "Mary Renault",
     "catalogKey": "/works/OL3906336W",
