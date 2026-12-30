@@ -361,7 +361,7 @@ Expected outputs:
 
 ## Deployment
 
-Workflow file: `.github/workflows/deploy-pages.yml`
+The repository uses **Settings → Pages → Source → GitHub Actions**. Keep `.github/workflows/deploy-pages.yml` as the single publisher for `www.jameskull.com`. Branch publishing would run a second deployment for every push to `main`.
 
 Triggers:
 
