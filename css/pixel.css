@@ -1608,10 +1608,23 @@ body.home-page #main .home-identity .home-intro .home-interests {
     grid-row: 1;
   }
   body.home-page .arena-pantry .feed-label {
-    display: none;
+    font-size: 0.9rem;
+    text-align: center;
+    text-wrap: balance;
+    pointer-events: none;
   }
   body.home-page .arena-pantry-food {
     gap: 0;
+  }
+}
+/* Reserve the hint's place above the food so it never shifts the arena. */
+@media (min-width: 761px) and (hover: hover) {
+  body.home-page .arena-pantry .feed-label {
+    visibility: hidden;
+  }
+  body.home-page:not(.is-dragging-arena-food)
+    .arena-pantry:has(.arena-snack:is(:hover, :focus-visible)) .feed-label {
+    visibility: visible;
   }
 }
 body.home-page .feed-label {

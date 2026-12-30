@@ -118,21 +118,32 @@
 
   function renderProjects(projects) {
     const views = {
-      "d21b9e28-3d6e-4c2b-94f9-2e37eda666b6": [
-        "bandon",
-        "Bandon Scoring",
-        "A live scoreboard for a week of golf with my dad and his friends on the Oregon coast.",
-      ],
-      "personal-website-project": [
-        "personal-website",
-        "Personal Website",
-        "Why I built this site and gave three dinosaurs a place to roam.",
-      ],
+      "d21b9e28-3d6e-4c2b-94f9-2e37eda666b6": {
+        slug: "bandon",
+        title: "Bandon Scoring",
+        description: "A live scoreboard for a week of golf with my dad and his friends on the Oregon coast.",
+        topic: "Golf",
+      },
+      "personal-website-project": {
+        slug: "personal-website",
+        title: "Personal Website",
+        description: "Why I built this site and gave three dinosaurs a place to roam.",
+        topic: "Web design",
+      },
     };
+    // Keep imported tags searchable without using publishing labels as filters.
+    const entries = projects?.map((project) => {
+      const view = Object.hasOwn(views, project.id) ? views[project.id] : null;
+      const keywords = project.tags || [];
+      const tags = view ? [view.topic] : keywords
+        .filter((tag) => !/^projects?$/i.test(tag))
+        .map((tag) => /^(ui|ux|ui\/ux)$/i.test(tag) ? "Web design" : tag);
+      return { ...project, view, tags, keywords };
+    });
     const card = (project) => {
-      const [view, title, description] = Object.hasOwn(views, project.id)
-        ? views[project.id]
-        : ["", project.title, project.problem || project.summary || project.output];
+      const view = project.view?.slug;
+      const title = project.view?.title || project.title;
+      const description = project.view?.description || project.problem || project.summary || project.output;
       const source = project.demoUrl || project.links?.find((link) => ShowcaseData.linkURL(link.href))?.href;
       const href = view ? "/projects/" + view + "/" : ShowcaseData.linkURL(source);
       return `<article class="project-card writing-row" data-theme="${view || "plain"}" id="work-${escapeHtml(project.id)}">
@@ -146,7 +157,7 @@
       </article>`;
     };
     catalog(
-      projects,
+      entries,
       "projects",
       card,
       (p) => [
@@ -157,7 +168,9 @@
         p.tools,
         p.outcome,
         p.metadata?.stack,
-        ...(Object.hasOwn(views, p.id) ? views[p.id] : []),
+        p.view?.title,
+        p.view?.description,
+        ...p.keywords,
       ],
       resolveProjectDate,
     );
