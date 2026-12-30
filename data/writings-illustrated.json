@@ -6,5 +6,32 @@
     "abstract": "How did the shift to shipping containers affect residential segregation in ten East Coast port cities?",
     "date": "2026-12-30",
     "tags": "Economics, History"
+  },
+  {
+    "id": "ai-and-the-employee-firm-relationship",
+    "type": "blog",
+    "title": "AI and the Employee-Firm Relationship",
+    "abstract": "For firms, the incentive for adopting AI is clear.",
+    "date": "2026-04-18",
+    "tags": "AI, Economics",
+    "substackUrl": "https://jameskull.substack.com/p/ai-and-the-employee-firm-relationship"
+  },
+  {
+    "id": "the-political-maneuvering-of-claudius",
+    "type": "essay",
+    "title": "The Political Maneuvering of Claudius",
+    "abstract": "How the Emperor Employed Contrasting Policies to Keep the Senate Suppliant and Expand His Own Power",
+    "date": "2026-03-18",
+    "tags": "Classics, History",
+    "substackUrl": "https://jameskull.substack.com/p/the-political-maneuvering-of-claudius"
+  },
+  {
+    "id": "stars",
+    "type": "blog",
+    "title": "Stars",
+    "abstract": "A night at Lake Tekapo, New Zealand.",
+    "date": "2026-03-15",
+    "tags": "Travel, Photography",
+    "substackUrl": "https://jameskull.substack.com/p/stars"
   }
 ]

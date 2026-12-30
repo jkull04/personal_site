@@ -25,7 +25,7 @@ The site is a static HTML/CSS/JS project that renders:
 
 - Home (`/`) with an interactive arena scene and route navigation.
 - Projects (`/projects/`) from Substack-derived project entries.
-- Writings (`/writings/`) split into Essays and Notes columns.
+- Writings (`/writings/`) with illustrated local editions of essays and notes.
 - Contact (`/contact/`) with copy-email interaction, resume download, and socials.
 
 All content hydration is client-side from JSON files in `data/`.
@@ -234,17 +234,10 @@ Safety guard:
 
 - Loads only the JSON files needed by the current page (`site.json`, `works-substack.json`, `writings.json`) via `fetch`.
 - Hydrates site name/tagline text.
-- Renders Projects cards with:
-  - Search by title/summary/sections/tags/metadata fields.
-  - Topic filter from unique tags.
-  - Newest/oldest sort by date.
-  - Section text clamping with per-block `Read more`/`Show less`.
-  - Scroll clamp to 2 visible project cards.
-- Renders Writings columns with:
-  - Search by title/abstract/tags.
-  - Topic filter from unique tags.
-  - Newest/oldest sort by date.
-  - Scroll clamp to 3 visible cards per column.
+- Renders searchable, filterable project and writing covers. Each collection sorts by date and displays up to 12 items before offering a Show more button.
+- Bandon Scoring and Personal Website open illustrated pages under `/projects/`. Their scenes use `js/project-scenes.js` and the homepage dinosaur sheets.
+- `data/writings-illustrated.json` lists handcrafted editions under `writings/posts/<id>/`. The date, tags and abstract power the catalog. A matching `substackUrl` suppresses the corresponding feed card. Keep full HTML, citations and media in the edition directory. Updating the Substack feed refreshes discovery metadata, leaving the local editions and their editorial changes intact.
+- The public header and controls use `css/pixel.css` with locally hosted Jersey 10 and Atkinson Hyperlegible fonts. `css/edition.css` styles the three new reading pages. `js/writing-art.js` shares the cover scenes and pause controls with the articles.
 
 ### `js/dinos.js`
 

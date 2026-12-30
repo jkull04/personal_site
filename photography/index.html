@@ -5,13 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>James Kull | Photos</title>
     <meta name="description" content="Places, details, and moments along the way." />
-    <link rel="icon" type="image/png" href="/assets/icons/favicon-32.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="icon" type="image/svg+xml" href="/assets/pixels/laurel.svg" />
     <link rel="stylesheet" href="/css/base.css" />
     <link rel="stylesheet" href="/css/components.css" />
     <link rel="stylesheet" href="/css/dinos.css?v=20261020-stego-grounded-v6" />
@@ -20,17 +14,19 @@
     <link rel="stylesheet" href="/css/collections.css?v=gallery-remember-1" />
     <script defer src="/js/photo-data.js?v=gallery-remember-1"></script>
     <script defer src="/js/collections.js?v=gallery-remember-1"></script>
+  <script defer src="/js/reading-menu.js"></script>
+<link rel="stylesheet" href="/css/illustrated.css">
+
+    <link rel="stylesheet" href="/css/pixel.css">
+
   </head>
-  <body>
+  <body data-page="photos">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="page-header site-shell">
       <nav class="top-nav" aria-label="Primary">
-        <a class="brand" href="/">
-          <img class="icon-endcap" src="/assets/icons/favicon-32.png" width="16" height="16" alt="" />
-          <span>JFK</span>
-        </a>
-        <ul class="nav-links">
-          <li><a href="/">Home</a></li>
+        <a class="brand" href="/" aria-label="James Kull home"><img src="/assets/pixels/laurel.svg" alt="" width="40" height="39"><span>James Kull</span></a>
+        <button id="menu" type="button" aria-controls="primary-list" aria-expanded="false" hidden>Menu</button>
+        <ul id="primary-list" class="nav-links">
           <li><a href="/projects/">Projects</a></li>
           <li><a href="/writings/">Writings</a></li>
           <li><a href="/books/">Books</a></li>
@@ -41,19 +37,16 @@
     </header>
 
     <main id="main" class="site-shell collection-page" data-collection="photography">
-      <section class="hero hero--monument collection-hero" aria-labelledby="photography-title">
-        <div class="grid home-identity">
-          <h1 id="photography-title">Photos</h1>
-          <p class="hero-lead">Places, details, and moments along the way.</p>
-        </div>
-        <figure class="page-monument monument--machu-picchu">
-          <img class="monument-img" src="/assets/illustrations/runtime/hero-photography-machu-picchu.png"
-            width="1536" height="1024" decoding="async" alt="Golden pixel art of Machu Picchu’s stone terraces and citadel, with Huayna Picchu rising behind." />
-          <figcaption class="hero-caption">A reasonably famous, often photographed place.</figcaption>
-        </figure>
+      <section class="landmark" aria-labelledby="photography-title">
+        <div class="sky"><div class="monument" style="--ratio:1284/544;--art-width:119.626%;--art-x:-9.657%;--art-y:-38.971%">
+          <img src="/assets/illustrations/runtime/hero-photography-machu-picchu.png" width="1536" height="1024" alt="Machu Picchu in Peru">
+        </div></div>
+        <h1 id="photography-title">Photos</h1>
+        <p>A reasonably famous, often photographed place.</p>
       </section>
-      <div class="collection-controls gallery-controls" role="group" aria-label="Photos filters">
-        <label>Search<input id="collection-search" type="search" placeholder="Photos, places, or categories" /></label>
+      <div id="catalog" class="writings-controls collection-filter" role="group" aria-label="Photo albums filters">
+        <div class="writings-control"><label class="sr-only" for="collection-search">Search</label>
+          <input id="collection-search" type="search" placeholder="Search photos"></div>
         <p id="collection-count" role="status"></p>
       </div>
       <section id="collection-list" class="album-grid" aria-label="Photos"><p>Loading photos…</p></section>
@@ -72,6 +65,3 @@
     </footer>
   </body>
 </html>
-
-
-

@@ -8,51 +8,46 @@
       name="description"
       content="Classical museum-catalog personal site with selected projects, writings, and direct contact details."
     />
-    <link rel="icon" type="image/png" href="./assets/icons/favicon-32.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="icon" type="image/svg+xml" href="/assets/pixels/laurel.svg" />
     <link
       rel="preload"
       as="image"
-      href="./assets/illustrations/runtime/hero-home-arena-960.webp"
+      href="/assets/illustrations/runtime/hero-home-arena-960.webp"
       media="(max-resolution: 1.99dppx)"
     />
     <link
       rel="preload"
       as="image"
-      href="./assets/illustrations/runtime/hero-home-arena-1536.webp"
+      href="/assets/illustrations/runtime/hero-home-arena-1536.webp"
       media="(min-resolution: 2dppx)"
     />
-    <link rel="stylesheet" href="./css/base.css" />
-    <link rel="stylesheet" href="./css/components.css?v=20261020-mobile-home-1" />
-    <script defer src="/js/home-nav.js?v=20261020-mobile-home-1"></script>
-    <link rel="stylesheet" href="./css/dinos.css?v=20261020-stego-grounded-v6" />
-    <script defer src="./js/dino-journeys.js?v=20261020-journeys-3"></script>
-    <script defer src="./js/dinos.js?v=20261020-stego-grounded-v6"></script>
-    <script defer src="./js/content.js?v=20261020-intro-layout-1"></script>
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css?v=20261020-mobile-home-1" />
+
+    <link rel="stylesheet" href="/css/dinos.css?v=20261020-stego-grounded-v6" />
+    <script defer src="/js/dino-journeys.js?v=20261020-journeys-3"></script>
+    <script defer src="/js/dinos.js?v=20261020-stego-grounded-v6"></script>
+    <script defer src="/js/content.js?v=editions-1"></script>
     <link rel="stylesheet" href="/css/showcase.css?v=latest-selections-1" />
     <script defer src="/js/writing-data.js?v=discovery-1"></script>
     <script defer src="/js/showcase-data.js?v=latest-selections-1"></script>
     <script defer src="/js/book-data.js?v=book-editions-1"></script>
     <script defer src="/js/photo-data.js?v=photo-flow-1"></script>
-    <script defer src="/js/home.js?v=latest-selections-1"></script>
+    <script defer src="/js/home.js?v=editions-1"></script>
     <link rel="stylesheet" href="/css/newsletter.css?v=2" />
-  </head>
-  <body class="home-page">
+  <script defer src="/js/reading-menu.js"></script>
+<link rel="stylesheet" href="/css/illustrated.css">
+
+    <link rel="stylesheet" href="/css/pixel.css">
+    <script defer src="/js/pixel.js"></script>
+  <script defer src="/js/writing-art.js?v=editions-1"></script><script defer src="/js/project-scenes.js"></script></head>
+  <body data-page="home" class="home-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="page-header site-shell">
       <nav class="top-nav" aria-label="Primary">
-        <a class="brand" href="/" aria-label="James Kull home">
-          <img class="icon-endcap" src="./assets/icons/favicon-32.png" width="16" height="16" alt="" />
-          <span>JFK</span>
-        </a>
-        <button class="home-menu-toggle" type="button" aria-expanded="false" aria-controls="home-navigation" hidden>Menu<span aria-hidden="true"></span></button>
-        <ul class="nav-links" id="home-navigation">
-          <li><a class="is-active" href="/">Home</a></li>
+        <a class="brand" href="/" aria-label="James Kull home"><img src="/assets/pixels/laurel.svg" alt="" width="40" height="39"><span>James Kull</span></a>
+        <button id="menu" type="button" aria-controls="primary-list" aria-expanded="false" hidden>Menu</button>
+        <ul id="primary-list" class="nav-links">
           <li><a href="/projects/">Projects</a></li>
           <li><a href="/writings/">Writings</a></li>
           <li><a href="/books/">Books</a></li>
@@ -72,10 +67,10 @@
           </div>
         </div>
 
-        <section class="arena-stage" aria-label="Arena route selector">
+        <section class="arena-stage" aria-label="Dinosaur arena">
           <div class="arena-exhibit">
             <div class="arena-pantry" role="group" aria-label="Feed the dinosaurs">
-              <div class="arena-pantry-food">
+              <span class="feed-label" aria-hidden="true">Feed the dinosaurs</span><div class="arena-pantry-food">
                 <button type="button" class="arena-snack" data-food="leaf" aria-label="Offer a leaf" aria-describedby="feeding-help" aria-pressed="false"><span class="pixel-food pixel-food--leaf" aria-hidden="true"></span></button>
                 <button type="button" class="arena-snack" data-food="meat" aria-label="Offer meat to the raptor" aria-describedby="feeding-help" aria-pressed="false"><span class="pixel-food pixel-food--meat" aria-hidden="true"></span></button>
               </div>
@@ -132,35 +127,17 @@
               </button>
             </div>
           </div>
-          <div class="arena-controls">
-            <nav class="arena-routes arena-routes--home" aria-label="Primary site routes">
-              <a class="arena-route" href="/projects/">
-                <span class="arena-route-label">Projects</span>
-              </a>
-              <a class="arena-route" href="/writings/">
-                <span class="arena-route-label">Writings</span>
-              </a>
-              <a class="arena-route arena-route--secondary" href="/contact/">
-                <span class="arena-route-label">Contact</span>
-              </a>
-              <a class="arena-route arena-route--secondary" href="/photography/">
-                <span class="arena-route-label">Photos</span>
-              </a>
-              <a class="arena-route arena-route--secondary" href="/books/">
-                <span class="arena-route-label">Books</span>
-              </a>
-            </nav>
-          </div>
+
         </section>
       </section>
 
       <section class="home-selections" id="home-selections" aria-labelledby="selected-heading" hidden>
-        <div class="section-heading"><h2 id="selected-heading">Selected things</h2><p>A few places to start.</p></div>
+        <h2 id="selected-heading">Recent work &amp; interests</h2>
         <div class="selected-grid" id="selected-things"></div>
       </section>
       <section class="newsletter-invite" id="subscribe" aria-label="Monthly emails">
         <p>New essays, projects &amp; photos. One email a month.</p>
-        <iframe class="newsletter-embed" src="https://jameskull.substack.com/embed" title="Subscribe to James Kull’s free monthly emails" width="480" height="320" loading="lazy"></iframe>
+        <iframe class="newsletter-embed" data-src="https://jameskull.substack.com/embed" title="Subscribe to James Kull’s free monthly emails" width="480" height="320" loading="lazy"></iframe>
       </section>
     </main>
 
@@ -172,5 +149,3 @@
     </footer>
   </body>
 </html>
-
-

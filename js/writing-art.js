@@ -805,7 +805,7 @@
     w=s.node.width;h=s.node.height;g=s.ctx;
     narrow=w<290;
     g.clearRect(0,0,w,h);
-    if(s.cover)covers[s.key]();
+    if(s.cover || s.opening)covers[s.key]();
     else journey[s.key]();
   }
   function layout(s) {
@@ -820,9 +820,9 @@
     } else {
       const v=s.node.classList;
       const small=matchMedia('(max-width:560px)').matches;
-      s.node.width=s.cover?Math.max(220,round(b.width*60/b.height)):
+      s.node.width=s.opening ? 225 : s.cover?Math.max(220,round(b.width*60/b.height)):
         v.contains('vessel')?168:v.contains('passage')?(small?258:340):Math.max(274,round(b.width*115/b.height));
-      s.node.height=s.cover?60:v.contains('vessel')?68:v.contains('evening')?115:
+      s.node.height=s.opening || s.cover?60:v.contains('vessel')?68:v.contains('evening')?115:
         ['pilot','channel'].includes(s.key)?54:80;
     }
     draw(s);
@@ -841,7 +841,7 @@
   function update() {
     running.clear();
     for(const c of controls){
-      const label=still?'Play ships':'Pause ships';
+      const label=(still?'Play ':'Pause ')+(canvas?'ships':'animation');
       c.title=label;c.setAttribute('aria-label',label);c.classList.toggle('paused',still);
     }
     if(!still&&!document.hidden&&!document.querySelector('dialog[open]')){
@@ -865,7 +865,7 @@
     }
     for(const node of document.querySelectorAll('#harbor,canvas[data-scene]')){
       if(scenes.has(node))continue;
-      const s={node,ctx:node.getContext('2d'),key:node.dataset.scene,cover:node.classList.contains('cover'),elapsed:0,visible:false};
+      const s={node,ctx:node.getContext('2d'),key:node.dataset.scene,cover:node.classList.contains('cover'),opening:node.classList.contains('panorama'),elapsed:0,visible:false};
       scenes.set(node,s);
       if(s.cover){
         const row=node.closest('.writing-row');
@@ -881,6 +881,11 @@
       layout(s);sizes.observe(node);view.observe(node);
     }
     update();
+  }
+  if(button && !progress){
+    button.hidden=false;
+    controls.push(button);
+    button.addEventListener('click',()=>{still=!still;update()});
   }
   if(button&&progress){
     const second=button.cloneNode(true);second.id='reading-motion';

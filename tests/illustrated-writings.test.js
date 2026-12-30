@@ -25,3 +25,39 @@ test('illustrated editions have a unique, stable local page with all figures and
     }
   }
 });
+
+function editionPage(slug) {
+  return readFileSync(join(__dirname, '..', 'writings', 'posts', slug, 'index.html'), 'utf8');
+}
+
+test('the Substack archive is readable locally with a link to each original', () => {
+  const feed = require('../data/writings.json');
+  const listings = writing.listing(editions, feed);
+  for (const post of feed.filter(item => editions.some(edition => edition.id === item.id))) {
+    const matches = listings.filter(item => item.id === post.id);
+    assert.equal(matches.length, 1);
+    assert.equal(matches[0].href, '/writings/posts/' + post.id + '/');
+    const page = editionPage(post.id);
+    assert.ok(page.includes('href="' + post.href + '"'));
+    assert.doesNotMatch(page, /<(?:iframe|script|img)[^>]+src="https?:/i);
+  }
+  const ai = editionPage('ai-and-the-employee-firm-relationship');
+  assert.match(ai, /<p>For firms, the incentive for adopting AI is clear\./);
+  assert.doesNotMatch(ai, /This is just something I have been thinking about/);
+  const stars = editionPage('stars');
+  assert.match(stars, /Pliny, A Natural History/);
+  assert.match(stars, /will stick with me for a long time/);
+  assert.ok(existsSync(join(__dirname, '..', 'writings', 'posts', 'stars', 'lake-tekapo.webp')));
+});
+
+test('each Claudius citation can be followed and returned to, including repeated references', () => {
+  const page = editionPage('the-political-maneuvering-of-claudius');
+  const links = [...page.matchAll(/id="(ref-(\d+)-\d+)" href="#note-(\d+)"/g)];
+  assert.equal(links.length, 42);
+  assert.equal(new Set(links.map(m => m[2])).size, 40);
+  for (const [, id, number, target] of links) {
+    assert.equal(number, target);
+    assert.ok(page.includes('href="#' + id + '" role="doc-backlink"'));
+  }
+  assert.ok(page.includes('id="works-cited"'));
+});

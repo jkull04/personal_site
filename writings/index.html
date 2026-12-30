@@ -5,13 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>James Kull | Writings</title>
     <meta name="description" content="Essays and notes by James Kull on economics, history, technology and public life." />
-    <link rel="icon" type="image/png" href="/assets/icons/favicon-32.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="icon" type="image/svg+xml" href="/assets/pixels/laurel.svg" />
     <link rel="stylesheet" href="/css/base.css" />
     <link rel="stylesheet" href="/css/components.css" />
     <link rel="stylesheet" href="/css/dinos.css?v=20261020-stego-grounded-v6" />
@@ -19,25 +13,24 @@
     <script defer src="/js/dinos.js?v=20261020-stego-grounded-v6"></script>
     <script defer src="/js/writing-data.js?v=projects-1"></script>
     <script defer src="/js/reading-menu.js"></script>
-    <script defer src="/js/writing-art.js"></script>
-    <script defer src="/js/content.js?v=illustrated-1"></script>
+    <script defer src="/js/writing-art.js?v=editions-1"></script>
+    <script defer src="/js/content.js?v=editions-1"></script>
     <link rel="stylesheet" href="/css/showcase.css?v=discovery-1" />
     <link rel="stylesheet" href="/css/illustrated.css" />
     <link rel="canonical" href="https://www.jameskull.com/writings/" />
+
+    <link rel="stylesheet" href="/css/pixel.css">
+
   </head>
-  <body>
+  <body data-page="writings">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="page-header site-shell">
       <nav class="top-nav" aria-label="Primary">
-        <a class="brand" href="/">
-          <img class="icon-endcap" src="/assets/icons/favicon-32.png" width="16" height="16" alt="" />
-          <span>JFK</span>
-        </a>
-        <button id="menu" type="button" aria-controls="primary-list" aria-expanded="false" hidden>Menu <svg width="17" height="16" aria-hidden="true" viewBox="0 0 17 16"><path stroke="currentColor" stroke-width="1.5" d="M0 3.5h17M0 8h17M0 12.5h17"/></svg></button>
+        <a class="brand" href="/" aria-label="James Kull home"><img src="/assets/pixels/laurel.svg" alt="" width="40" height="39"><span>James Kull</span></a>
+        <button id="menu" type="button" aria-controls="primary-list" aria-expanded="false" hidden>Menu</button>
         <ul id="primary-list" class="nav-links">
-          <li><a href="/">Home</a></li>
           <li><a href="/projects/">Projects</a></li>
-          <li><a class="is-active" href="/writings/">Writings</a></li>
+          <li><a class="is-active" aria-current="page" href="/writings/">Writings</a></li>
           <li><a href="/books/">Books</a></li>
           <li><a href="/photography/">Photos</a></li>
           <li><a href="/contact/">Contact</a></li>
@@ -46,75 +39,35 @@
     </header>
 
     <main id="main" class="site-shell">
-      <section class="hero hero--monument" aria-labelledby="writings-title">
-        <div class="grid home-identity">
-          <h1 id="writings-title">Writings</h1>
-          <p class="hero-lead">
-            Essays and notes on current events, public life, and what I am learning.
-          </p>
-        </div>
-        <figure class="page-monument monument--runtime-forum" aria-hidden="true">
-          <img
-            class="monument-img"
-            src="/assets/illustrations/runtime/hero-projects-forum-960.webp"
-            srcset="/assets/illustrations/runtime/hero-projects-forum-960.webp 960w, /assets/illustrations/runtime/hero-projects-forum-1536.webp 1536w"
-            sizes="(max-width: 960px) 92vw, 900px"
-            decoding="async"
-            alt=""
-          >
-          <figcaption class="hero-caption">A reasonably famous ancient place for sharing ideas.</figcaption>
-        </figure>
+      <section class="landmark" aria-labelledby="writings-title">
+        <div class="sky"><div class="monument" style="--ratio:1484/528;--art-width:103.504%;--art-x:-1.617%;--art-y:-43.182%">
+          <img src="/assets/illustrations/runtime/hero-projects-forum.png" width="1536" height="1024" alt="The Roman Forum">
+        </div></div>
+        <h1 id="writings-title">Writings</h1>
+        <p>A reasonably famous ancient place for sharing ideas.</p>
       </section>
 
-      <div id="catalog" class="divider" aria-hidden="true">
-        Essays and Notes
-        <img class="icon-endcap" src="/assets/icons/ornament.svg" width="16" height="16" alt="" />
-      </div>
-
-      <div class="writings-controls" aria-label="Writings controls" role="group">
+      <div id="catalog" class="writings-controls" aria-label="Writings controls" role="group">
         <div class="writings-control">
-          <label for="writings-search">Search</label>
-          <input id="writings-search" type="search" placeholder="Title, abstract, or tag" />
+          <label class="sr-only" for="writings-search">Search</label>
+          <input id="writings-search" type="search" placeholder="Search writings" />
         </div>
         <div class="writings-control">
-          <label for="writings-topic">Topic</label>
+          <label class="sr-only" for="writings-topic">Topic</label>
           <select id="writings-topic">
             <option value="">All topics</option>
           </select>
         </div>
         <div class="writings-control">
-          <label for="writings-sort">Sort</label>
+          <label class="sr-only" for="writings-sort">Sort</label>
           <select id="writings-sort">
             <option value="newest">Newest first</option>
             <option value="oldest">Oldest first</option>
           </select>
         </div>
       </div>
-      <noscript>
-        <p><a href="/writings/posts/containerization/">Impacts of Containerization on Eastern Seaboard Port Cities</a></p>
-        <p class="meta-line">Enable JavaScript for the complete list, search and sorting.</p>
-      </noscript>
-
-      <section class="writings-columns" aria-label="Writings list">
-        <div class="writings-column">
-          <h2>Essays</h2>
-          <div id="writings-essays" class="listing" aria-label="Essays">
-            <article class="empty-state panel">
-              <h3>Loading essays...</h3>
-              <p class="meta-line">If this takes too long, refresh the page.</p>
-            </article>
-          </div>
-        </div>
-        <div class="writings-column">
-          <h2>Notes</h2>
-          <div id="writings-notes" class="listing" aria-label="Notes">
-            <article class="empty-state panel">
-              <h3>Loading notes...</h3>
-              <p class="meta-line">If this takes too long, refresh the page.</p>
-            </article>
-          </div>
-        </div>
-      </section>
+      <noscript><p><a href="/writings/posts/containerization/">Impacts of Containerization on Eastern Seaboard Port Cities</a></p><p><a href="/writings/posts/ai-and-the-employee-firm-relationship/">AI and the Employee-Firm Relationship</a></p><p><a href="/writings/posts/the-political-maneuvering-of-claudius/">The Political Maneuvering of Claudius</a></p><p><a href="/writings/posts/stars/">Stars</a></p></noscript>
+      <section class="writings-columns" id="writings-list" aria-label="Essays and notes" aria-live="polite"><p>Loading writings…</p></section>
     </main>
 
     <footer class="footer site-shell">
