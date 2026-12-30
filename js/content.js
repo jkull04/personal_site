@@ -155,6 +155,9 @@
     const writeColumns = (essaysMarkup, blogsMarkup) => {
       essaysEl.innerHTML = essaysMarkup;
       blogsEl.innerHTML = blogsMarkup;
+      const count = Math.max(essaysEl.childElementCount, blogsEl.childElementCount, 1);
+      essaysEl.closest(".writings-columns").style.setProperty("--rows", count);
+      document.dispatchEvent(new Event("writingcovers"));
     };
 
     const disableControls = () => {
@@ -188,27 +191,27 @@
         topics.map((topic) => `<option value="${escapeHtml(topic)}">${escapeHtml(topic)}</option>`).join("");
     }
 
-    const cardHtml = (entry, linkLabel) => `
-      <article class="writing-row panel">
+    const themes=new Map(Object.entries({
+      'the-political-maneuvering-of-claudius':'rome',
+      'ai-and-the-employee-firm-relationship':'office',
+      'stars':'stars',
+      'containerization':'harbor'
+    }));
+    const cardHtml=(entry,label)=>{
+      const scene=themes.get(entry.id);
+      const local=entry.source==='studio';
+      const meta=[entry.id==='containerization'?'December 2026':formatDate(entry.date), ...(entry.tags||[]).filter(tag=>!['Notes','Essays'].includes(tag))];
+      const icon=local?'<svg class="external-icon" aria-hidden="true" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 7h16M10 1l6 6-6 6"/></svg>':externalIconSvg();
+      return `<article class="writing-row" data-theme="${scene||'plain'}">
         <div class="row-main">
-          <div class="row-title-line">
-            <h3>${escapeHtml(entry.title)}</h3>
-            <span class="meta">${escapeHtml(formatDate(entry.date))}</span>
-          </div>
-          <div class="tag-list">
-            ${(entry.tags || []).map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join("")}
-          </div>
-          <p>${escapeHtml(entry.abstract)}</p>
-          <div class="substack-cta">
-            <p class="meta-line substack-source">${entry.source === "studio" ? "Published here" : "Published on Substack"}</p>
-            <a class="action-link card-cta" href="${escapeHtml(entry.href)}" ${entry.source === "studio" ? "" : 'target="_blank" rel="noopener noreferrer"'}>
-              ${escapeHtml(linkLabel)}
-              ${externalIconSvg()}
-            </a>
-          </div>
+          <h3><a class="card-cta" href="${escapeHtml(entry.href)}" ${local?'':'target="_blank" rel="noopener noreferrer"'}>${escapeHtml(entry.title)}<span class="sr-only">${local?'':' on Substack (opens in a new tab)'}</span></a></h3>
+          <p class="card-meta">${meta.map(val=>'<span>'+escapeHtml(val)+'</span>').join('')}</p>
+          <p class="summary">${escapeHtml(entry.abstract || '')}</p>
+          <span class="read-link" aria-hidden="true">${local?escapeHtml(label):'Read on Substack'} ${icon}</span>
         </div>
-      </article>
-    `;
+        ${scene?'<canvas class="cover" data-scene="'+scene+'" aria-hidden="true"></canvas>':''}
+      </article>`;
+    };
 
     const matchesFilters = (entry, query, topic) => {
       const normalizedTags = (entry.tags || []).map((tag) => String(tag).toLowerCase());
@@ -365,17 +368,24 @@
       document.getElementById("writings-essays") !== null ||
       document.getElementById("writings-notes") !== null;
 
-    const [site, projects, writings, localWritings, showcase] = await Promise.all([
+    const [site, projects, writings, localWritings, showcase, illustrated] = await Promise.all([
       needsSiteContent ? readJson("/data/site.json").catch(() => null) : Promise.resolve(null),
       needsProjectsContent ? readJson("/data/works-substack.json").catch(() => null) : Promise.resolve(null),
       needsWritingsContent ? readJson("/data/writings.json").catch(() => null) : Promise.resolve(null),
       (needsWritingsContent || needsProjectsContent) ? readJson("/data/writings-local.json").catch(() => null) : Promise.resolve(null),
-      needsProjectsContent ? readJson("/data/showcase.json").catch(() => []) : Promise.resolve([])
+      needsProjectsContent ? readJson("/data/showcase.json").catch(() => []) : Promise.resolve([]),
+      // Static editions have custom layouts and live outside both publishing feeds.
+      needsWritingsContent ? readJson("/data/writings-illustrated.json").catch(() => []) : Promise.resolve([])
     ]);
 
     if (needsSiteContent) renderSiteContent(site);
     if (needsProjectsContent) renderProjects(Array.isArray(projects) || Array.isArray(localWritings) ? WritingData.projects(localWritings,projects).map(p=>ShowcaseData.project(p,showcase)) : null);
-    if (needsWritingsContent) renderWritings(Array.isArray(writings) || Array.isArray(localWritings) ? WritingData.listing(localWritings,writings) : null);
+    if (needsWritingsContent) {
+      const editions = Array.isArray(illustrated) ? illustrated : [];
+      const local = [...editions, ...(localWritings || [])];
+      const available = editions.length || Array.isArray(writings) || Array.isArray(localWritings);
+      renderWritings(available ? WritingData.listing(local, writings) : null);
+    }
     initializeBackToTopFab();
 
     if (typeof window.initializeDinoInteractions === "function") {
@@ -385,4 +395,3 @@
 
   document.addEventListener("DOMContentLoaded", hydrateContent);
 })();
-

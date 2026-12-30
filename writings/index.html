@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>James Kull | Writings</title>
-    <meta name="description" content="Writing catalog with concise notes, dates, and external links." />
+    <meta name="description" content="Essays and notes by James Kull on economics, history, technology and public life." />
     <link rel="icon" type="image/png" href="/assets/icons/favicon-32.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,8 +18,12 @@
     <script defer src="/js/dino-journeys.js?v=20261020-journeys-3"></script>
     <script defer src="/js/dinos.js?v=20261020-stego-grounded-v6"></script>
     <script defer src="/js/writing-data.js?v=projects-1"></script>
-    <script defer src="/js/content.js?v=discovery-1"></script>
+    <script defer src="/js/reading-menu.js"></script>
+    <script defer src="/js/writing-art.js"></script>
+    <script defer src="/js/content.js?v=illustrated-1"></script>
     <link rel="stylesheet" href="/css/showcase.css?v=discovery-1" />
+    <link rel="stylesheet" href="/css/illustrated.css" />
+    <link rel="canonical" href="https://www.jameskull.com/writings/" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -29,7 +33,8 @@
           <img class="icon-endcap" src="/assets/icons/favicon-32.png" width="16" height="16" alt="" />
           <span>JFK</span>
         </a>
-        <ul class="nav-links">
+        <button id="menu" type="button" aria-controls="primary-list" aria-expanded="false" hidden>Menu <svg width="17" height="16" aria-hidden="true" viewBox="0 0 17 16"><path stroke="currentColor" stroke-width="1.5" d="M0 3.5h17M0 8h17M0 12.5h17"/></svg></button>
+        <ul id="primary-list" class="nav-links">
           <li><a href="/">Home</a></li>
           <li><a href="/projects/">Projects</a></li>
           <li><a class="is-active" href="/writings/">Writings</a></li>
@@ -61,7 +66,7 @@
         </figure>
       </section>
 
-      <div class="divider" aria-hidden="true">
+      <div id="catalog" class="divider" aria-hidden="true">
         Essays and Notes
         <img class="icon-endcap" src="/assets/icons/ornament.svg" width="16" height="16" alt="" />
       </div>
@@ -86,7 +91,8 @@
         </div>
       </div>
       <noscript>
-        <p class="meta-line">JavaScript is required to load, search, and sort writing entries on this page.</p>
+        <p><a href="/writings/posts/containerization/">Impacts of Containerization on Eastern Seaboard Port Cities</a></p>
+        <p class="meta-line">Enable JavaScript for the complete list, search and sorting.</p>
       </noscript>
 
       <section class="writings-columns" aria-label="Writings list">
@@ -119,5 +125,3 @@
     </footer>
   </body>
 </html>
-
-
