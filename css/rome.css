@@ -1,0 +1,120 @@
+/* Use the same page width and type as the other illustrated indexes. */
+body.home-page { --spread: min(var(--column), 100% - 2 * var(--gutter)); }
+body.home-page #main .arena-stage {
+  width: 100%; margin: .65rem 0 0; display: block;
+}
+body.home-page #main .arena-exhibit {
+  margin: 0; padding: 0; width: 100%; display: block;
+}
+.roman-sky { position: relative; width: 100%; isolation: isolate; padding-top: 1.5%; padding-bottom: 1.67%; }
+.rome { position: absolute; width: 100%; height: 100%; inset: 0; z-index: -1; image-rendering: pixelated; pointer-events: none; }
+body.home-page #main .roman-sky .arena-scene {
+  width: 80%; margin: 0 auto; flex: none; overflow: visible;
+}
+body.home-page .arena-scene .place-toggle { inset: 0 0 0 0; }
+body.home-page .arena-scene .place-toggle:after { top: auto; bottom: .2rem; right: .15rem; }
+body.home-page .arena-scene .place-details { inset: auto 0 2.55rem auto; }
+body.home-page .arena-stage .arena-pantry {
+  display: flex;
+  margin: .15rem auto 0;
+  width: fit-content;
+  justify-content: center;
+}
+body.home-page .arena-pantry .arena-pantry-food { align-items:center; gap:.45rem; }
+body.home-page .arena-pantry .feed-label {
+  pointer-events:none;
+  position:absolute;
+  bottom:calc(100% + .3rem);
+  left:50%;
+  transform:translateX(-50%);
+  padding:.4rem .7rem;
+  border:5px solid transparent;
+  border-image:url(/assets/pixels/paper.svg) 4 4 5 fill / 7px 7px 8px;
+  font:700 .97rem/1.35 var(--font-body);
+  white-space:nowrap;
+  color:var(--ink);
+  visibility:hidden;
+}
+body.home-page:not(.is-dragging-arena-food) .arena-pantry:has(.arena-snack:focus-visible) .feed-label { visibility:visible; }
+@media (hover:hover) {
+  body.home-page:not(.is-dragging-arena-food) .arena-pantry:has(.arena-snack:hover) .feed-label {visibility:visible;}
+}
+body.home-page .arena-pantry-food .arena-snack:hover { background: none; }
+body.home-page #main > .hero.hero--arena .home-identity { margin-top: 1.5rem; display:block; }
+body.home-page #main > .hero.hero--arena .home-intro {
+  display:grid;
+  /* Fit each column to its paragraph so the shorter lead cannot leave a wide void. */
+  font-size:clamp(1.025rem,1.68vw,1.2rem);
+  grid-template-columns:minmax(0,15em) minmax(0,21em);
+  justify-content:center;
+  gap:.65rem clamp(2rem,6vw,5rem);
+  max-width:none;
+  width:100%;
+  align-items:start;
+}
+body.home-page #main > .hero.hero--arena .home-intro :is(.hero-lead,.home-interests) {
+  font:400 1em/1.45 var(--font-body);
+  color:var(--ink);
+  letter-spacing:normal;
+  text-wrap:balance;
+  max-width:100%;
+}
+body.home-page #selected-heading { margin: 2.25rem 0 1.15rem; font-size: 3.25rem; }
+body.home-page #main .selected-grid .writing-row .row-main { padding: 1.15rem 3.45rem .4rem 1.25rem; }
+body.home-page #main .selected-grid .writing-row .summary {margin:.75rem 0 .5rem;}
+body.home-page #main .selected-grid .writing-row .read-link { display:none; }
+body.home-page #main .selected-grid .writing-row .row-main::before {
+  content:""; position:absolute; top:1.45rem; right:1.4rem; width:1.3rem; height:1.3rem;
+  background:currentColor; mask:var(--arrow) center/contain no-repeat;
+}
+body.home-page #main .selected-grid :is(.folio,.cover) { aspect-ratio:3.85; }
+@media(max-width:800px) {
+  body.home-page #main > .hero.hero--arena .home-intro {grid-template-columns:1fr;}
+  body.home-page #main > .hero.hero--arena .home-intro :is(.hero-lead,.home-interests) {text-wrap:pretty;}
+  body.home-page #main .arena-stage {margin-top:0; width:calc(100% + 2 * var(--gutter) - 8px);}
+  body.home-page #main .roman-sky .arena-scene { width:87%; }
+  .roman-sky {padding-block: 3.2% 1.9%;}
+  body.home-page .arena-scene .place-details {
+    inset: calc(100% + 1.9vw + 24px) auto auto 50%;
+    transform:translate(-50%, -50%);
+    font-size:.925rem;
+  }
+  .arena-exhibit:has(.place-toggle[aria-expanded="true"]) .arena-pantry-food {visibility:hidden;}
+  body.home-page .arena-pantry .arena-pantry-food {gap:.35rem; padding:0 .5rem;}
+  body.home-page #main > .hero.hero--arena .home-identity { margin-top:1rem; }
+  body.home-page #selected-heading { margin: 1.65rem 0 .8rem; font-size:2.5rem; }
+}
+@media(max-width:550px){
+  body.home-page .arena-scene .place-details {column-gap:.5rem; font-size:.9rem; padding:2px 4px 4px;}
+  body.home-page .arena-scene .place-details strong {font-size:1.4rem;}
+  body.home-page #main .selected-grid .writing-row .row-main { padding:1rem 2.65rem .35rem 1rem; }
+  body.home-page #main .selected-grid .writing-row .row-main::before { top:1.25rem; right:1rem; width:1rem; height:1rem; }
+  body.home-page #main .selected-grid .writing-row .summary { margin-top:.625rem; }
+  body.home-page #main .selected-grid .writing-row h3 {font-size:1.85rem;}
+  body.home-page .arena-pantry-food .arena-snack .pixel-food { width:31px; height:31px; }
+}
+body.home-page #main .selected-grid .writing-row :is(h3, .summary) {text-wrap:balance;}
+body.home-page #main .selected-grid .writing-row .summary { margin-right:-1.45rem; }
+body.home-page #main .selected-grid .writing-row:has(.home-book) .row-main {justify-content:start; padding-right:3rem;}
+body.home-page #main .selected-grid .home-book {
+  --shelf:12px;
+  position:relative; width:100%; margin:0; inset:auto; display:block; height:clamp(6.25rem,11vw,7.6rem);
+  background:url(/assets/pixels/shelf.svg) left bottom/140px var(--shelf) repeat-x;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px));
+}
+body.home-page #main .selected-grid .home-book img {
+  display:block; position:absolute; bottom:var(--shelf); height:calc(100% - var(--shelf)); width:19%; left:67%; object-position:50% 100%;
+  filter:drop-shadow(3px 0 #6038123d);
+}
+.home-book canvas {image-rendering:pixelated; width:100%; height:calc(100% - var(--shelf));}
+body.home-page #main .selected-grid .home-film img { height:clamp(5rem,8.4vw,6rem); }
+@media (max-width:940px) {
+  body.home-page #main .selected-grid .writing-row h3 {font-size:clamp(1.75rem,3.5vw,2rem);}
+  body.home-page #main .selected-grid .writing-row .row-main {padding-right:2.4rem;}
+  body.home-page #main .selected-grid .writing-row .summary {margin-right:-.95rem;font-size:1rem;}
+  body.home-page #main .selected-grid .writing-row .row-main::before {right:.85rem;top:1.2rem;width:1rem;height:1rem;}
+}
+@media(max-width:550px) {
+  body.home-page #main .selected-grid .writing-row h3 {font-size:clamp(1.625rem,7.45vw,1.94rem);}
+  body.home-page #main .selected-grid .writing-row .summary {text-wrap:pretty;}
+}

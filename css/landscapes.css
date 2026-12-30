@@ -1,0 +1,27 @@
+/* The landmark stays in the foreground at its original aspect ratio.
+   The scenery extends a few pixels below each stone foundation. */
+.landmark .sky {
+  width:min(100%,58rem);
+  margin-inline:auto;
+}
+.landmark .sky:has(.backdrop.ready)::before { background:none; }
+.landmark .backdrop {
+  position:absolute;
+  z-index:-1;
+  top:0;
+  left:0;
+  width:100%;
+  height:calc(100% + clamp(6px,1vw,12px));
+  image-rendering:pixelated;
+  pointer-events:none;
+}
+.landmark .monument {
+  height:auto;
+  width:min(calc(clamp(144px,18vw,202px) * var(--ratio)), 71%);
+}
+.landmark figcaption {margin-top:clamp(1rem,1.8vw,1.45rem)}
+@media(max-width:660px){
+  .landmark .sky {width:calc(100% + 2 * var(--gutter) - 8px);margin-left:calc(4px - var(--gutter));}
+  .landmark .monument {width:73.5%;}
+  .landmark .monument .place-details {top:calc(100% + 9px)}
+}

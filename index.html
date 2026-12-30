@@ -44,7 +44,11 @@
     <script defer src="/js/pixel.js"></script>
   <script defer src="/js/writing-art.js?v=editions-4"></script>
   <script defer src="/js/actium.js?v=editions-4"></script>
-  <script defer src="/js/project-scenes.js?v=editions-4"></script></head>
+  <script defer src="/js/project-scenes.js?v=editions-4"></script>
+    <link rel="stylesheet" href="/css/rome.css">
+    <script defer src="/js/landscapes.js"></script>
+    <script defer src="/js/rome.js"></script>
+  </head>
   <body data-page="home" class="home-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="page-header site-shell">
@@ -68,78 +72,80 @@
 
     <main id="main" class="site-shell">
       <section class="hero hero--arena" aria-label="Introduction">
+        <section class="arena-stage" aria-label="Dinosaur arena">
+          <div class="arena-exhibit">
+            <div class="roman-sky">
+              <canvas class="rome" width="400" height="126" aria-hidden="true"></canvas>
+              <div class="arena-scene" aria-label="Interactive dinosaur arena">
+                <div class="arena-colosseum" aria-hidden="true"></div>
+                <button type="button" class="place-toggle" aria-label="Landmark name and location" aria-expanded="false" aria-controls="place-details" aria-describedby="place-details" hidden></button>
+                <span class="place-details" id="place-details" hidden><strong>Colosseum</strong> <span>Rome, Italy</span></span>
+                <div class="arena-floor" aria-hidden="true"></div>
+                <span class="arena-feeding-status" role="status" aria-live="polite"></span>
+                <button
+                  class="arena-statue arena-roamer"
+                  type="button"
+                  data-dino-lounge="projects"
+                  data-tooltip=":)"
+                  aria-label="Pet the stegosaurus"
+                >
+                  <span
+                    class="dino dino--sheet dino--stego dino--arena dino--lounge"
+                    data-dino
+                    data-dino-lounge="projects"
+                    data-dino-state="lounge"
+                    aria-hidden="true"
+                  ></span>
+                </button>
+                <button
+                  class="arena-statue arena-roamer"
+                  type="button"
+                  data-dino-lounge="writings"
+                  data-tooltip=":)"
+                  aria-label="Pet the raptor"
+                >
+                  <span
+                    class="dino dino--sheet dino--raptor dino--arena dino--lounge"
+                    data-dino
+                    data-dino-lounge="writings"
+                    data-dino-state="lounge"
+                    aria-hidden="true"
+                  ></span>
+                </button>
+                <button
+                  class="arena-statue arena-roamer"
+                  type="button"
+                  data-dino-lounge="contact"
+                  data-tooltip=":)"
+                  aria-label="Pet the longneck"
+                >
+                  <span
+                    class="dino dino--sheet dino--longneck dino--arena dino--lounge"
+                    data-dino
+                    data-dino-lounge="contact"
+                    data-dino-state="lounge"
+                    aria-hidden="true"
+                  ></span>
+                </button>
+              </div>
+            </div>
+            <div class="arena-pantry" role="group" aria-label="Feed the dinosaurs">
+              <div class="arena-pantry-food">
+                <button type="button" class="arena-snack" data-food="leaf" aria-label="Offer a leaf" aria-describedby="feeding-help" aria-pressed="false"><span class="pixel-food pixel-food--leaf" aria-hidden="true"></span></button>
+                <button type="button" class="arena-snack" data-food="meat" aria-label="Offer meat to the raptor" aria-describedby="feeding-help" aria-pressed="false"><span class="pixel-food pixel-food--meat" aria-hidden="true"></span></button>
+                <span class="feed-label" aria-hidden="true">Feed the dinosaurs</span>
+              </div>
+              <span class="arena-feeding-status" id="feeding-help">Drag a snack into the arena, or click or tap one to offer it.</span>
+            </div>
+          </div>
+        </section>
+
         <div class="home-identity grid">
           <div class="home-intro">
             <p class="hero-lead" data-site-intro>I study Classics and Economics at Washington and Lee and work in applied AI and finance.</p>
             <p class="home-interests" data-site-interests>In my free time, I’m usually outdoors with a fly rod, a camera, or a set of golf clubs. I’m also reliably mediocre at chess and guitar.</p>
           </div>
         </div>
-
-        <section class="arena-stage" aria-label="Dinosaur arena">
-          <div class="arena-exhibit">
-            <div class="arena-pantry" role="group" aria-label="Feed the dinosaurs">
-              <span class="feed-label" aria-hidden="true">Feed the dinosaurs</span>
-              <div class="arena-pantry-food">
-                <button type="button" class="arena-snack" data-food="leaf" aria-label="Offer a leaf" aria-describedby="feeding-help" aria-pressed="false"><span class="pixel-food pixel-food--leaf" aria-hidden="true"></span></button>
-                <button type="button" class="arena-snack" data-food="meat" aria-label="Offer meat to the raptor" aria-describedby="feeding-help" aria-pressed="false"><span class="pixel-food pixel-food--meat" aria-hidden="true"></span></button>
-              </div>
-              <span class="arena-feeding-status" id="feeding-help">Drag a snack into the arena, or click or tap one to offer it.</span>
-            </div>
-            <div class="arena-scene" aria-label="Interactive dinosaur arena">
-              <div class="arena-colosseum" aria-hidden="true"></div>
-              <button type="button" class="place-toggle" aria-label="Landmark name and location" aria-expanded="false" aria-controls="place-details" aria-describedby="place-details" hidden></button>
-              <span class="place-details" id="place-details" hidden><strong>Colosseum</strong> <span>Rome, Italy</span></span>
-              <div class="arena-floor" aria-hidden="true"></div>
-              <span class="arena-feeding-status" role="status" aria-live="polite"></span>
-              <button
-                class="arena-statue arena-roamer"
-                type="button"
-                data-dino-lounge="projects"
-                data-tooltip=":)"
-                aria-label="Pet the stegosaurus"
-              >
-                <span
-                  class="dino dino--sheet dino--stego dino--arena dino--lounge"
-                  data-dino
-                  data-dino-lounge="projects"
-                  data-dino-state="lounge"
-                  aria-hidden="true"
-                ></span>
-              </button>
-              <button
-                class="arena-statue arena-roamer"
-                type="button"
-                data-dino-lounge="writings"
-                data-tooltip=":)"
-                aria-label="Pet the raptor"
-              >
-                <span
-                  class="dino dino--sheet dino--raptor dino--arena dino--lounge"
-                  data-dino
-                  data-dino-lounge="writings"
-                  data-dino-state="lounge"
-                  aria-hidden="true"
-                ></span>
-              </button>
-              <button
-                class="arena-statue arena-roamer"
-                type="button"
-                data-dino-lounge="contact"
-                data-tooltip=":)"
-                aria-label="Pet the longneck"
-              >
-                <span
-                  class="dino dino--sheet dino--longneck dino--arena dino--lounge"
-                  data-dino
-                  data-dino-lounge="contact"
-                  data-dino-state="lounge"
-                  aria-hidden="true"
-                ></span>
-              </button>
-            </div>
-          </div>
-
-        </section>
       </section>
 
       <section class="home-selections" id="home-selections" aria-labelledby="selected-heading" hidden>
