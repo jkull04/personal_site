@@ -46,3 +46,53 @@ button.book-cover { padding:0; border:0; background:none; color:inherit; font:in
 @media(max-width:540px) { .book-detail {padding:44px 22px 24px;} .book-detail [data-book-content] {grid-template-columns:1fr;gap:20px;} .book-detail-cover {width:110px;} .book-detail-copy h2 {font-size:1.4rem;} }
 
 .book-detail:focus { outline:none; }
+.book-detail-cover { position: relative; }
+.book-cover img.pending-cover, .book-detail-cover img.pending-cover {
+  position: absolute;
+  inset: 0 auto auto 0;
+  opacity: 0;
+}
+body .book-cover-fallback {
+  padding: 6%;
+  gap: .6em;
+  font-size: clamp(.8rem, 2vw, 1rem);
+  overflow-wrap: anywhere;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* The featured shelf uses the same covers, stars and wooden ledge as the rest. */
+body .book-year.favorites {
+  max-width: 42rem;
+  margin: 0 auto 1rem;
+}
+body .book-year.favorites h2,
+body .book-detail .favorite-label {
+  display: flex;
+  align-items: center;
+  gap: .45em;
+  color: #435635;
+}
+body .book-year.favorites h2 {
+  justify-content: center;
+  font-size: clamp(1.75rem, 4vw, 2.3rem);
+  margin: .25em 0 .35em;
+}
+body .book-year.favorites h2::before,
+body .book-detail .favorite-label::before {
+  display: block;
+  content: "";
+  flex: none;
+  width: 1em;
+  height: 1em;
+  background: url(/assets/pixels/laurel.svg) center/contain no-repeat;
+  image-rendering: pixelated;
+}
+body .favorites .book-cover-grid {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+body .book-detail .favorite-label { margin-top: .85rem; font-weight: bold; }
+body .book-detail .favorite-label::before { width: 1.42em; height: 1.42em; }
+.book-related { display: grid; gap: .6rem; margin-top: 1.15rem; }
+.book-related a { display: block; padding-left: 1.5em; background: url(/assets/pixels/arrow.svg) left .28em/1em auto no-repeat; font-weight: 700; color: #794022; }
+.book-related a:hover { text-decoration: underline 2px; text-underline-offset: .2em; }

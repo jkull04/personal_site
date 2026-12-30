@@ -215,3 +215,14 @@ html:has([data-collection="photography"]) { scrollbar-gutter:stable; }
  .album-subfilters-wrap.can-scroll-left::before { content:'‹'; left:0; justify-content:flex-start; background:linear-gradient(to right,var(--bg) 30%,transparent); }
  .album-subfilters-wrap.can-scroll-right::after { content:'›'; right:0; justify-content:flex-end; background:linear-gradient(to left,var(--bg) 30%,transparent); }
 }
+
+#photo-viewer figure { flex-direction: column; }
+#photo-viewer #viewer-image { min-height: 0; margin: 0 auto; }
+#photo-viewer #viewer-caption {
+  display: block;
+  margin: .6rem 0 0;
+  color: #fff9ea;
+  font-size: clamp(.94rem, 1.4vw, 1.1rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}

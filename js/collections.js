@@ -72,6 +72,9 @@
     const photo = visible[current], image = $('viewer-image'), version=++imageVersion;
     const full=safeImage(photo.src), thumb=safeImage(photo.thumb) || full;
     image.alt = photo.alt || photo.title;
+    const place = photo.location || photo.subgroup || '';
+    $('viewer-caption').textContent = place === photo.title || place.startsWith(photo.title + ',')
+      ? place : [photo.title, place].filter(Boolean).join(' · ');
     image.src=thumb;
     image.width=Number(photo.width)||1600; image.height=Number(photo.height)||1200;
     const high=preloaded.get(full) || new Image(); high.decoding='async'; high.src=full;
@@ -231,7 +234,7 @@
   }
   function render() {
     const term = search.value.trim().toLowerCase();
-    const matches = entries.filter(photo => [photo.title,photo.caption,photo.location,photo.collection,photo.subgroup].join(' ').toLowerCase().includes(term));
+    const matches = entries.filter(photo => CatalogSearch.matches(term, [photo.title,photo.caption,photo.location,photo.collection,photo.subgroup,photo.alt]));
     albums = PhotoData.grouped(matches);
     count.textContent = term ? `${matches.length} matching ${photoWord(matches.length)}` : '';
     if (!matches.length) {

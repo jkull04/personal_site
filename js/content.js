@@ -76,6 +76,25 @@
     }
     const tags = new Set(items.flatMap((item) => item.tags || []));
     if (topics) for (const tag of [...tags].sort()) topics.add(new Option(tag, tag));
+    const address = window.location && new URL(window.location.href);
+    if (address) {
+      if (search) search.value = address.searchParams.get("q") || "";
+      const topic = address.searchParams.get("topic");
+      if (topics) topics.value = tags.has(topic) ? topic : "";
+      if (order) order.value = address.searchParams.get("sort") === "oldest" ? "oldest" : "newest";
+    }
+    function rememberFilters() {
+      if (!address) return;
+      for (const [key, value] of [
+        ["q", search?.value.trim()], ["topic", topics?.value],
+        ["sort", order?.value === "oldest" ? "oldest" : ""],
+      ]) {
+        if (value) address.searchParams.set(key, value);
+        else address.searchParams.delete(key);
+      }
+      if (address.hash.startsWith("#work-")) address.hash = "#catalog";
+      history.replaceState(history.state, "", address);
+    }
     let limit = 12;
     function render() {
       const q = (search?.value || "").trim().toLowerCase();
@@ -83,7 +102,7 @@
       const filtered = items
         .filter((item) => {
           if (topics?.value && !item.tags?.includes(topics.value)) return false;
-          return [item.title, ...matches(item), ...(item.tags || [])].join(" ").toLowerCase().includes(q);
+          return !q || CatalogSearch.matches(q, [item.title, ...matches(item), ...(item.tags || [])]);
         })
         .sort((a, b) => direction * (parseDateValue(date(a)) - parseDateValue(date(b))));
       const target = filtered.findIndex((item) => "#work-" + item.id === window.location?.hash);
@@ -108,12 +127,16 @@
     for (const field of [search, topics, order]) {
       field?.addEventListener(field === search ? "input" : "change", () => {
         limit = 12;
+        rememberFilters();
         render();
       });
     }
     render();
-    if (window.location?.hash.startsWith("#work-"))
-      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    if (window.location?.hash.startsWith("#work-")) {
+      const row = document.getElementById(location.hash.slice(1));
+      row?.scrollIntoView({block: "center"});
+      row?.querySelector(".card-cta")?.focus({preventScroll: true});
+    }
   }
 
   function renderProjects(projects) {
@@ -166,7 +189,7 @@
       const local = entry.source === "studio";
       const kind = entry.type === "blog" ? "Note" : "Essay";
       const title = escapeHtml(entry.cardTitle || entry.title).replace("Employee-Firm", "<span>Employee-Firm</span>");
-      return `<article class="writing-row" data-theme="${scene || "plain"}">
+      return `<article class="writing-row" data-theme="${scene || "plain"}" id="work-${escapeHtml(entry.id)}">
         <div class="row-main">
           <h2><a class="card-cta" href="${escapeHtml(entry.href)}">${title}${local ? "" : '<span class="sr-only"> on Substack</span>'}</a></h2>
           <p class="card-meta">${kind} &nbsp;·&nbsp; ${escapeHtml(formatDate(entry.date))}</p>

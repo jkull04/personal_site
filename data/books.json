@@ -75,7 +75,8 @@
     "finished": "2026-09-08",
     "rating": "5",
     "note": "",
-    "published": true
+    "published": true,
+    "recommended": true
   },
   {
     "title": "The Æneid",
@@ -88,7 +89,8 @@
     "finished": "2026-10-17",
     "rating": "5",
     "note": "",
-    "published": true
+    "published": true,
+    "recommended": true
   },
   {
     "title": "Pillars of the Earth",
@@ -101,7 +103,8 @@
     "finished": "2026-01-15",
     "rating": "5",
     "note": "",
-    "published": true
+    "published": true,
+    "recommended": true
   },
   {
     "title": "Golden Son",
