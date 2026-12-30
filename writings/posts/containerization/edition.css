@@ -29,11 +29,6 @@ h1 span {display:inline-block}
 .byline strong {font-weight:600;color:var(--ink)}
 .byline > :not(:first-child) {display:inline-flex;align-items:center;gap:.95em}
 .byline > :not(:first-child)::before {content:"";width:4px;height:4px;transform:rotate(45deg);background:#62869a}
-#motion {position:absolute;bottom:14px;right:clamp(14px,2.15vw,44px);display:grid;place-items:center;width:36px;height:36px;border:1px solid #396f87;border-radius:50%;background:#e5f5fce8}
-#motion::after {content:"";position:absolute;inset:-5px}
-#motion:hover {background:var(--bg);border-color:var(--ink)}
-#motion:focus-visible {outline-color:var(--ink)}
-#motion.paused .pause, #motion:not(.paused) .play {display:none}
 .reader {
   display:grid;grid-template-columns:var(--rail) minmax(0,var(--measure)) var(--rail);
   width:min(calc(100% - 64px),calc(var(--measure) + 2 * var(--rail) + 6.5rem));margin:0 auto;
@@ -132,7 +127,6 @@ thead td:first-child {position:sticky;left:0;z-index:2}
   .prose {font-size:1.125rem;line-height:1.68}
   .prose h2 {font-size:1.6rem}
   .prose section+section {margin-top:2.5em}
-  #motion {width:32px;height:32px;bottom:8px;right:10px}
   summary {display:flex;gap:.25em;flex-direction:column;position:relative;padding-right:24px}
   summary::after {position:absolute;right:5px;top:48%}
   .toc-bar:has(.return:not([hidden])) .up {display:none}
@@ -163,14 +157,9 @@ thead td:first-child {position:sticky;left:0;z-index:2}
 .reader {padding-bottom:1.75rem}
 .prose section+section {margin-top:2.25em}
 .toc-bar {position:relative}
-#reading-motion {display:grid;place-items:center;position:absolute;right:1.25rem;top:-.35rem;height:44px;width:40px;color:var(--muted)}
-#reading-motion:hover {color:var(--ink)}
-#reading-motion svg {width:12px;height:12px}
-#reading-motion.paused .pause, #reading-motion:not(.paused) .play {display:none}
 .progress-lane {display:none}
 @media(max-width:1169px) {.aside-water {display:none}}
 @media(max-width:1020px) {
-  #reading-motion {position:relative;top:auto;right:auto;margin-left:.3rem}
   .toc-bar .return,.toc-bar .up {margin-left:auto}
   .progress-lane {display:block;position:absolute;bottom:0;left:0;width:calc(100% - 24px);pointer-events:none}
   .progress-lane span {position:absolute;width:24px;height:12px;bottom:-1px;left:0;background:center/contain no-repeat url(marker.svg)}
@@ -187,7 +176,6 @@ thead td:first-child {position:sticky;left:0;z-index:2}
 }
 @media(max-width:369px){
   .toc-bar .return svg {display:none}
-  #reading-motion {margin-left:0;width:33px}
 }
 @media print {.passage,.aside-water,.evening {display:none}}
 .toc-bar {min-height:2.2rem}

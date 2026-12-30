@@ -792,7 +792,6 @@
   // A single clock draws only visible scenes. Reconnect after the list is filtered.
   const scenes=new Map();
   const running=new Set();
-  const controls=[];
   const progress=document.querySelector('.progress-lane span');
   let heroW,heroH,heroNarrow;
   function draw(s) {
@@ -840,9 +839,9 @@
   }
   function update() {
     running.clear();
-    for(const c of controls){
+    if(button){
       const label=(still?'Play ':'Pause ')+(canvas?'ships':'animation');
-      c.title=label;c.setAttribute('aria-label',label);c.classList.toggle('paused',still);
+      button.title=label;button.setAttribute('aria-label',label);button.classList.toggle('paused',still);
     }
     if(!still&&!document.hidden&&!document.querySelector('dialog[open]')){
       for(const s of scenes.values()) {
@@ -882,20 +881,11 @@
     }
     update();
   }
-  if(button && !progress){
+  if(button){
     button.hidden=false;
-    controls.push(button);
     button.addEventListener('click',()=>{still=!still;update()});
   }
   if(button&&progress){
-    const second=button.cloneNode(true);second.id='reading-motion';
-    const bar=document.querySelector('.toc-bar');
-    bar.querySelector('.up').before(second);
-    controls.push(button,second);
-    for(const c of controls)c.addEventListener('click',()=>{still=!still;update()});
-    button.hidden=false;
-    const observer=new IntersectionObserver(([entry])=>{second.hidden=entry.isIntersecting});
-    observer.observe(button);
     new MutationObserver(update).observe(document.querySelector('dialog'),{attributes:true,attributeFilter:['open']});
     const prose=document.querySelector('.prose');
     const move=()=>{

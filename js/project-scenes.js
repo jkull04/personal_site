@@ -524,9 +524,8 @@
       if (s.large) {
         const b = document.querySelector(".motion");
         s.refresh = () => {
-          b.textContent = s.paused ? "Play" : "Pause";
-          b.dataset.play = String(s.paused);
-          b.setAttribute("aria-label", b.textContent + " animation");
+          b.title = s.paused ? "Play animation" : "Pause animation";
+          b.setAttribute("aria-label", b.title);
         };
         b.hidden = false;
         b.addEventListener("click", () => {

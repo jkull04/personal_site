@@ -6,7 +6,6 @@ body[data-page="edition"] {
   --highlight: #ffdf99;
   --measure: 42rem;
   --rail: clamp(9.5rem, 16vw, 13rem);
-  --motion-bg: var(--paper);
 }
 body[data-theme="rome"] {
   --bg: #fff8ee;
@@ -20,7 +19,6 @@ body[data-theme="stars"] {
   --accent: #ffd888;
   --red: #ffbe79;
   --highlight: #3a5181;
-  --motion-bg: #101f38;
 }
 body[data-theme="stars"] .text {
   color: #faf6ec;
@@ -61,76 +59,6 @@ a:hover {
 .opening .panorama {
   height: clamp(8rem, 23.45vw, 27rem);
   margin-top: 1.5rem;
-}
-#motion {
-  position: absolute;
-  bottom: 1.25rem;
-  right: clamp(1.5rem, 4vw, 3rem);
-  width: 44px;
-  height: 44px;
-  background: var(--ink);
-  border: 0;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  color: var(--ink);
-  clip-path: polygon(
-    0 6px,
-    6px 6px,
-    6px 0,
-    38px 0,
-    38px 6px,
-    44px 6px,
-    44px 38px,
-    38px 38px,
-    38px 44px,
-    6px 44px,
-    6px 38px,
-    0 38px
-  );
-}
-#motion:before {
-  content: "";
-  position: absolute;
-  inset: 3px 3px 5px;
-  background: var(--motion-bg);
-  clip-path: polygon(
-    0 5px,
-    5px 5px,
-    5px 0,
-    33px 0,
-    33px 5px,
-    38px 5px,
-    38px 31px,
-    33px 31px,
-    33px 36px,
-    5px 36px,
-    5px 31px,
-    0 31px
-  );
-}
-#motion:after {
-  content: "";
-  position: relative;
-  width: 5px;
-  height: 16px;
-  border-inline: 5px solid;
-  transform: translateY(-1px);
-}
-#motion.paused:after {
-  width: 0;
-  height: 0;
-  border: 9px solid transparent;
-  border-right: 0;
-  border-left: 15px solid currentColor;
-}
-#motion:is(:hover, :focus-visible):before {
-  background: var(--highlight);
-}
-#motion:focus-visible {
-  color: #fff;
-  background: #fff;
-  --highlight: #7c371a;
 }
 [data-theme="stars"] .opening {
   padding-top: clamp(0.85rem, 1.14vw, 2.1rem);
@@ -462,16 +390,6 @@ a:hover {
   .text {
     font-size: 1.15rem;
     line-height: 1.56;
-  }
-  #motion {
-    right: 9px;
-    bottom: 9px;
-    width: 44px;
-    height: 44px;
-    scale: 0.88;
-  }
-  #motion:after {
-    position: relative;
   }
   .end-links {
     gap: 0.35rem;

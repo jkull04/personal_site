@@ -269,58 +269,20 @@
 }
 
 
-/* Small, palette-matched snacks built on a hard two-pixel grid. */
+/* A snack keeps its sprite when picked up, dragged and dropped in the arena. */
 .pixel-food {
   display: inline-block;
   position: relative;
-  width: 28px;
-  height: 28px;
-  flex: 0 0 28px;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
   pointer-events: none;
   image-rendering: pixelated;
-  filter: drop-shadow(1px 0 0 #5f584e) drop-shadow(-1px 0 0 #5f584e)
-    drop-shadow(0 1px 0 #5f584e) drop-shadow(0 -1px 0 #5f584e);
+  background: center / contain no-repeat;
 }
-.pixel-food::before,
-.pixel-food::after {
-  content: "";
-  position: absolute;
-  width: 2px;
-  height: 2px;
-  left: 2px;
-  top: 2px;
-}
-.pixel-food--leaf::before {
-  background: transparent;
-  color: #6f7a5a;
-  box-shadow: 16px 0, 18px 0, 20px 0, 12px 2px, 14px 2px, 16px 2px, 18px 2px, 20px 2px,
-    8px 4px, 10px 4px, 12px 4px, 14px 4px, 16px 4px, 18px 4px, 20px 4px,
-    6px 6px, 8px 6px, 10px 6px, 12px 6px, 14px 6px, 16px 6px, 18px 6px,
-    4px 8px, 6px 8px, 8px 8px, 10px 8px, 12px 8px, 14px 8px, 16px 8px, 18px 8px,
-    4px 10px, 6px 10px, 8px 10px, 10px 10px, 12px 10px, 14px 10px, 16px 10px,
-    4px 12px, 6px 12px, 8px 12px, 10px 12px, 12px 12px, 14px 12px,
-    4px 14px, 6px 14px, 8px 14px, 10px 14px, 4px 16px, 6px 16px;
-}
-.pixel-food--leaf::after {
-  color: #5f584e;
-  box-shadow: 2px 20px, 4px 18px, 6px 16px, 8px 14px, 10px 12px, 12px 10px, 14px 8px;
-}
-.pixel-food--meat::before {
-  width: 18px;
-  height: 18px;
-  left: 2px;
-  top: 2px;
-  background: #d2b791;
-  box-shadow: inset -4px -4px #6b4e34, inset 2px 2px #ddd8cc;
-  clip-path: polygon(4px 0, 12px 0, 12px 2px, 16px 2px, 16px 6px, 100% 6px, 100% 12px, 14px 12px, 14px 16px, 8px 16px, 8px 100%, 2px 100%, 2px 14px, 0 14px, 0 4px, 4px 4px);
-}
-.pixel-food--meat::after {
-  color: #f2f1ea;
-  box-shadow: 14px 14px #c3bbaa, 16px 14px, 14px 16px, 16px 16px,
-    18px 16px, 16px 18px, 18px 18px, 20px 18px, 18px 20px,
-    20px 20px, 22px 18px, 24px 18px, 22px 20px, 24px 20px,
-    18px 22px, 20px 22px, 18px 24px, 20px 24px;
-}
+.pixel-food--leaf { background-image: url(/assets/pixels/snack-leaf.svg); }
+.pixel-food--meat { background-image: url(/assets/pixels/snack-meat.svg); }
+.arena-snack .pixel-food { width: 36px; height: 36px; flex-basis: 36px; }
 /* The pantry has its own layout space, clear of the Colosseum silhouette. */
 .arena-exhibit {
   display: grid;
@@ -374,7 +336,7 @@
   appearance: none;
   -webkit-tap-highlight-color: transparent;
 }
-.arena-snack .pixel-food { translate: 0 2px; }
+.arena-snack .pixel-food { translate: 0 0; }
 @media (hover: hover) {
   .arena-snack:hover .pixel-food { translate: 0 -2px; }
 }
