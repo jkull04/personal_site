@@ -64,6 +64,83 @@
       "fromCommit": "d3d60457d76f9c337786c110486cb11a17b11b25",
       "toCommit": "943a5aadbd24a9d4554cabdd77f71fb4d2eead36",
       "draft": null
+    },
+    {
+      "month": "2026-12",
+      "status": "ready",
+      "fromCommit": "943a5aadbd24a9d4554cabdd77f71fb4d2eead36",
+      "toCommit": "52bff662e5e4490623b67549f55bc8c67003dc07",
+      "draft": {
+        "subject": "December 2026 · James Kull",
+        "intro": "A few things I’ve written, built, and photographed this month.",
+        "closing": "Thanks for following along.\nJames",
+        "items": [
+          {
+            "id": "album:Study Abroad '26",
+            "kind": "photo",
+            "title": "Study Abroad '26",
+            "summary": "36 updated in this collection.",
+            "href": "https://www.jameskull.com/photography/#album=cf0c4f04-545e-450e-baaa-8b20134b26f4&group=Study+Abroad+%2726",
+            "keys": [
+              "photo:cf0c4f04-545e-450e-baaa-8b20134b26f4",
+              "photo:d649a02d-172e-4b86-9824-77266c5f65b1",
+              "photo:218b04e7-33b1-4f71-8dc0-8bf94dd80ba6",
+              "photo:5c188827-d9ef-435d-a63e-8890d195056c",
+              "photo:64a80b09-c97c-4991-a00f-6f2c146857d1",
+              "photo:0130ba3b-984a-41d2-a8e6-a4cf7824b5fa",
+              "photo:80eb5079-6236-4eef-8877-4a682360c3cc",
+              "photo:778e78b2-c1aa-49ee-a0d9-3daa06402dc0",
+              "photo:7ae5111c-19a3-4017-a8da-d3b9cf4deeee",
+              "photo:af046a53-3e37-4921-b6cd-719e6a661a49",
+              "photo:90c95990-b8a1-4ae6-b3e9-66ef1b929aea",
+              "photo:5d1981ca-46ad-4bd7-b1d8-e099f104023f",
+              "photo:99941fa0-ede5-4826-b7b8-4b80e3425298",
+              "photo:795378bb-0fe7-48fc-a063-72262e1e41c9",
+              "photo:69cff58e-efd4-4871-bded-d3d9063a4a7e",
+              "photo:c1fa89a7-4821-4c7f-80a3-2fdde37b380b",
+              "photo:58d028ca-284b-4b75-ae7f-f5ebbc24b4b3",
+              "photo:57ff346b-1152-4a75-a56b-0e1bf52c8608",
+              "photo:5bae3d28-a25a-4672-8f86-ee53f02e48d6",
+              "photo:99e1ff0c-6b29-4bd9-8744-69a3c655e4a2",
+              "photo:c986511d-8ab7-4f04-b691-2ca1f599534f",
+              "photo:e6917f01-a996-4188-89eb-a97c0ecf5c75",
+              "photo:9b7b3b06-3660-4f54-9667-bd983b77808d",
+              "photo:7b6ecfc9-ce5f-4d6b-b919-be3faba40f6d",
+              "photo:44fff5f7-af49-4592-8865-5196cda82fca",
+              "photo:28ef911b-1167-47a9-8990-58e724eb426d",
+              "photo:80f8aefb-3d8b-4cf7-b93c-d345b29ac09e",
+              "photo:3264d7aa-dfda-48f6-8402-2ef2450caa65",
+              "photo:1445cc17-9dc2-44b5-ad42-3b487276074b",
+              "photo:fe8821d3-2dcd-449b-9541-0f8ccc8f21b7",
+              "photo:85e6d748-1294-4b5b-b4ce-3e577767766e",
+              "photo:3a65f717-f9ac-48f7-8ed8-ac40d659ee60",
+              "photo:169ac9f1-7991-4908-bb4c-f5c6daeaf3a4",
+              "photo:2b8ea866-eaad-465e-aa78-43068126d69f",
+              "photo:5d641fdc-0f5c-413e-b7e2-3ff51d303ca7",
+              "photo:8b6aae00-a289-4dd0-b689-bd2dd3417172"
+            ],
+            "image": "https://jameskull-studio-storage.fitzykull.workers.dev/photos/cf5b94b721253d72a11fe7498b66e2875d1cbe1b8ddf538890c90468abe7ba22.jpg",
+            "alt": "Goats graze beside a mountain lake below a steep, grassy slope.",
+            "selected": true,
+            "featured": true
+          },
+          {
+            "id": "writing:shield-of-aeneas",
+            "kind": "project",
+            "title": "The Shield of Aeneas",
+            "summary": "An interactive shield from Book 8 of the Aeneid, checked line by line by over 100 AI agents.",
+            "href": "https://www.jameskull.com/projects/#work-shield-of-aeneas",
+            "keys": [
+              "writing:shield-of-aeneas"
+            ],
+            "image": "",
+            "alt": "",
+            "selected": true,
+            "featured": false
+          }
+        ],
+        "month": "2026-12"
+      }
     }
   ]
 }
